@@ -1,4 +1,6 @@
 // _variables.scss
+// Colors
+
 $F3EFEA: #F3EFEA;
 $F6EEE2: #F6EEE2;
 $FEFCF7: #FEFCF7;
@@ -7,13 +9,16 @@ $BAA78D: #BAA78D;
 $DFD0BD: #DFD0BD;
 $DFD1BE: #DFD1BE;
 
-
+$dark-color: #303130;
+$primary-color: $BAA78D;
+$light-gray: $F3EFEA;
+$light-color: $F6EEE2;
 
 // Backgrounds-Windows
     // Header
         // $backgound-Header: ;
     // HeroSection
-        $backgound-HeroSection: $F3EFEA;
+        $background-HeroSection: $F3EFEA;
     // AreasSection
         $backgound-AreasSection: $FEFCF7;
             $backgound-AreasSection-Lateral: $F6EEE2;
@@ -24,20 +29,12 @@ $DFD1BE: #DFD1BE;
     // Footer
         $backgound-Footer: $F3EFEA;
 
+$paragraph-color: $dark-color;
+
 // Backgrounds-Buttons
     $Button0: $DFD0BD;
     $Button1: $DFD1BE;
     $Button2: $BAA78D;
-
-
-// Colors
-$primary-color: #E4D12C;
-$dark-color: #1A1A1A;
-$light-gray: #E1DED9;
-$light-color: #F9F9F9;
-$paragraph-color: #BEBEBE;
-$background-one: #303130;
-$border-color: #000000;
 
 // Fonts
 $font-base: 'Sora', sans-serif;
@@ -47,6 +44,14 @@ $size-text-block: clamp(0.875rem, 1vw, 1rem);                // 14px ~ 16px
 $size-titule-heroSection: clamp(1.8rem, 3vw, 2.5rem);          // 32px ~ 40px
 $size-subtitule-heroSection: clamp(1.2rem, 1.5vw, 1.25rem);    // 16px ~ 20px
 $size-titule-areasSection: clamp(1.25rem, 2vw, 1.75rem);     // 28px ~ 30px
+
+// font-weigh
+$font-light: 500;
+$font-regular: 500;
+$font-strong: 900;
+
+// font-color
+$font-color: #2C2C2C;
 
 // Spacing
 $spacing-xs: 4px;

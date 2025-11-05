@@ -1,7 +1,7 @@
 'use client'; // Necessário para usar interações no App Router
 import styles from './HeroSection.module.scss';
-import IconButton from "../../assets/icons/iconButton.svg";
-import LogoHero from "../../assets/icons/logoHeroSection.svg";
+// import IconButton from "../../assets/icons/iconButton.svg";
+import LogoHero from "../../../public/images/logoHeroSection.svg";
 import Link from 'next/link';
 
 const HeroSection = () => {
@@ -19,7 +19,6 @@ const HeroSection = () => {
         </div>
         <Link href="#contatoSection">
           <button className={styles.ctaButton}>
-            <IconButton alt="Um icone de um balão de bate-papo" className={styles.iconButton} />
             Solicitar consulta
           </button>
         </Link>

@@ -4,7 +4,7 @@
 .hero {
   @include grid-desktop;
   display: flex;
-  background-color: $light-gray;
+  background-color: $F3EFEA;
   min-height: 100dvh;
   text-align: center;
 
@@ -129,7 +129,7 @@
 .title { @include titule-base; }
 
 .paragraph {
-  color: $background-one;
+  color: $dark-color;
   font-size: $size-text-block;
   font-weight: 400;
 }

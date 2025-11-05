@@ -39,7 +39,7 @@ export default function Page() {
       />
       {<main>
         <HeroSection/>
-        <RespSection />
+        {/* <RespSection /> */}
         <AreasSection />
         <SobreSection />
         <ContatoSection />

@@ -6,11 +6,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  // background-color: $background-one;
-  background-image: url(/images/areaInicial.svg);
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
+  background-color: $background-HeroSection;
+  // background-image: url(/images/areaInicial.svg);
+  // background-size: cover;
+  // background-repeat: no-repeat;
+  // background-position: center;
   min-height: 100dvh;
   // width: 100dvh;
   text-align: center;
@@ -33,12 +33,14 @@
 }
 
 .title {
-  color: $paragraph-color;
+  color: $font-color;
+  font-weight: $font-regular;
   font-size: $size-titule-heroSection;
 }
 
 .subtitle {
-  color: $paragraph-color;
+  color: $font-color;
+  font-weight: $font-regular;
   font-size: $size-subtitule-heroSection;
 }
 
@@ -46,8 +48,8 @@
   @include button-base;
   width: auto;
   font-size: 1rem;
-  color: $light-gray;
-  background: $dark-color;
+  color: $font-color;
+  background: $Button2;
   // transition: transform 0.4s ease, border-color 0.4s ease;
   transition: background-color 0.8s ease, border 0.8s ease;
 
