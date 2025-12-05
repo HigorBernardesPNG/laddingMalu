@@ -4,7 +4,8 @@ import SobreSection from '@/components/SobreSection';
 import ContatoSection from '@/components/ContatoSection';
 import Footer from '@/components/Footer';
 import Script from 'next/script';
-import RespSection from '@/components/RespSection';
+import Header from '@/components/Header';
+// import RespSection from '@/components/RespSection';
 
 export default function Page() {
   const jsonLd = {
@@ -38,7 +39,8 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {<main>
-        <HeroSection/>
+        <Header />
+        <HeroSection />
         {/* <RespSection /> */}
         <AreasSection />
         <SobreSection />

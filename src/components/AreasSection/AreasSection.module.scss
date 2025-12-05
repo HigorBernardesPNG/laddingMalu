@@ -2,23 +2,35 @@
 @import '../../styles/variables';
 
 .hero {
-  @include grid-desktop;
+  // padding: 3.5rem 5.5rem 0 0;
   display: flex;
+  gap: 2rem;
   background-color: $F3EFEA;
   min-height: 100dvh;
   text-align: center;
 
-  @include respond-to(md) {
+  // @include respond-to(md) {
 
-    padding: 3.5rem 2.5rem;
+  //   // padding: 3.5rem 2.5rem 0 0;
 
-  }
+  // }
+}
+
+.estatuaJustica {
+
+  width: auto;
+  height: auto;
+
 }
 
 .container {
   @include flex-direction;
   gap: 2rem;
   margin: 0 auto;
+  display: none;
+  //  @include respond-to(xl) {
+  //  display: none;
+  // }
 }
 
 .titleSection {
@@ -117,7 +129,7 @@
 /* ====== DESKTOP (>= 768px): SEM carrossel ====== */
 @media (min-width: 768px) {
   .cardsWrap {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
   }
 

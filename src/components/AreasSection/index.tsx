@@ -2,6 +2,7 @@
 import { useState, useRef } from 'react';
 import styles from './AreasSection.module.scss';
 import IconButton from '../../assets/icons/iconButton.svg';
+import EstatuaJustica from '../../assets/icons/estatuaJustica.svg';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -20,12 +21,12 @@ const items: Item[] = [
     title: 'Direito Civil',
     text: 'Contratos, cobranças, indenizações e outras demandas patrimoniais.',
   },
-  {
-    src: '/images/direitoDaFamilia.svg',
-    alt: 'Uma imagem representando o Direito da Família',
-    title: 'Direito de Família',
-    text: 'Divórcios, guarda, pensão, união estável e regulamentação de visitas.',
-  },
+  // {
+  //   src: '/images/direitoDaFamilia.svg',
+  //   alt: 'Uma imagem representando o Direito da Família',
+  //   title: 'Direito de Família',
+  //   text: 'Divórcios, guarda, pensão, união estável e regulamentação de visitas.',
+  // },
   {
     src: '/images/direitoDoConsumidor.svg',
     alt: 'Uma imagem representando o Direito do Consumidor',
@@ -44,12 +45,12 @@ const items: Item[] = [
     title: 'Direito Digital e LGPD',
     text: 'Proteção de dados e consultoria sobre privacidade digital.',
   },
-  {
-    src: '/images/outrasAreas.svg',
-    alt: 'Uma imagem representando outras áreas do Direito',
-    title: 'Outras Áreas',
-    text: 'Atuação em outras áreas do Direito. Consulte para avaliar seu caso.',
-  },
+  // {
+  //   src: '/images/outrasAreas.svg',
+  //   alt: 'Uma imagem representando outras áreas do Direito',
+  //   title: 'Outras Áreas',
+  //   text: 'Atuação em outras áreas do Direito. Consulte para avaliar seu caso.',
+  // },
 ];
 
 export default function AreasSection() {
@@ -111,10 +112,23 @@ export default function AreasSection() {
 
   return (
     <section id="areasSection" className={styles.hero}>
+      <div>
+        <EstatuaJustica alt="Um ícone de um balão de bate-papo" className={styles.estatuaJustica} />
+      </div>
+
+      <div>
+        <h1>
+          Soluções jurídicas práticas e eficazes
+        </h1>
+        <p>
+          Serviços completos com foco no melhor resultado para você.
+        </p>
+      </div>
+
       <div className={styles.container}>
         <h3 className={styles.titleSection}>Áreas de Atuação</h3>
 
-        {/* Mobile: 1 card ativo; Desktop: grade 3x2 com todos */}
+        {/* Mobile: 1 card ativo; Desktop: grade 2x2 com todos */}
         <div
           className={styles.cardsWrap}
           role="region"

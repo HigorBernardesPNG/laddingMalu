@@ -89,13 +89,20 @@
   text-align: justify;
   margin: 3rem 0;
 
+  h1{
+    font-family: $font-faustina;
+  }
+  h2{
+    font-family: $font-faustina;
+  }
+
 }
 
 .paragraph {
 
   color: $paragraph-color;
-  font-size: $size-subtitule-heroSection;
-  font-weight: 400;
+  font-family: $font-explanatory;
+  font-weight: 500;
 
 }
 
@@ -109,8 +116,8 @@
 .ctaButton {
 
   @include button-base;
-  background-color: $dark-color;
-  color: $primary-color;
+  background-color: $Button1;
+  color: $dark-color;
   width: auto;
   font-size: .8rem;
   // transition: transform 0.4s ease, border-color 0.4s ease;

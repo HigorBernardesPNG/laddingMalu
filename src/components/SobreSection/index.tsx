@@ -1,15 +1,16 @@
 'use client';
 import styles from './Sobre.module.scss';
-import IconButton from "../../assets/icons/iconButton.svg";
-import InstagramIcon from "@/assets/icons/instagram.svg";
-import LinkedinIcon from "@/assets/icons/linkedin.svg";
+// import IconButton from "../../assets/icons/iconButton.svg";
+// import InstagramIcon from "@/assets/icons/instagram.svg";
+// import LinkedinIcon from "@/assets/icons/linkedin.svg";
 import Image from 'next/image';
 import Link from 'next/link';
 
+
 // -------------------INSTAGRAM/LINKEDIN------------------------
 
-const urlInstagram = `https://www.instagram.com/marialumunhoz?igsh=a3ZjZDhzZ3ZhZHht`;
-const urlLinkedin = `https://www.linkedin.com/in/marialumunhoz?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app`;
+// const urlInstagram = `https://www.instagram.com/marialumunhoz?igsh=a3ZjZDhzZ3ZhZHht`;
+// const urlLinkedin = `https://www.linkedin.com/in/marialumunhoz?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app`;
 
 // -------------------------------------------------------------
 
@@ -19,7 +20,13 @@ const SobreSection = () => {
         <div className={styles.container}>
             <section className={styles.containerSobreCaixa}>
                 <div className={styles.containerSobre}>
-                    <div className={styles.containerLogoERedesSociais}>                      <Image 
+                    <h1>
+                        Maria Luiza Munhoz
+                    </h1>
+                    <h2>
+                        advogada 
+                    </h2>
+                    {/* <div className={styles.containerLogoERedesSociais}>                      <Image 
                             src="/images/logoComEscrita.svg"
                             alt="Logo da advogada Maria Luiza Munhoz"
                             width={240}
@@ -49,7 +56,8 @@ const SobreSection = () => {
                         width={240}
                         height={18}
                         priority
-                    />
+                    /> */}
+
                 </div>
                 <div className={styles.containerSobreTexto}>
                     <p className={styles.paragraph}>
@@ -63,8 +71,8 @@ const SobreSection = () => {
                 <div className={styles.containerButton}>
                     <Link href="#contatoSection">
                         <button className={styles.ctaButton}>
-                            <IconButton alt="Um icone de um balão de bate-papo" className={styles.iconButton} />
-                            Agendar atendimento
+                            {/* <IconButton alt="Um icone de um balão de bate-papo" className={styles.iconButton} /> */}
+                            Solicitar atendimento
                         </button>
                     </Link>
                 </div>
