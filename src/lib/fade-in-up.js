@@ -3,17 +3,17 @@ export function animateOnView({
   animationClass = "animationViewer",
   threshold = 0.2,
   rootMargin = "0px",
+  once = true,
 }) {
-  // Next/SSR safe
   if (typeof window === "undefined") return () => {};
 
-  // fallback simples
+  const elements = document.querySelectorAll(selector);
+  if (!elements.length) return () => {};
+
   if (!("IntersectionObserver" in window)) {
-    document.querySelectorAll(selector).forEach((el) => el.classList.add(animationClass));
+    elements.forEach((el) => el.classList.add(animationClass));
     return () => {};
   }
-
-  const elements = document.querySelectorAll(selector);
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -22,9 +22,10 @@ export function animateOnView({
 
         if (entry.isIntersecting) {
           el.classList.add(animationClass);
+
+          if (once) observer.unobserve(el); // não anima de novo
         } else {
-          // remove pra animar de novo quando entrar
-          el.classList.remove(animationClass);
+          if (!once) el.classList.remove(animationClass); // replay opcional
         }
       });
     },
@@ -33,6 +34,5 @@ export function animateOnView({
 
   elements.forEach((el) => observer.observe(el));
 
-  // cleanup
   return () => observer.disconnect();
 }

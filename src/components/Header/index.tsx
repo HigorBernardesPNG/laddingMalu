@@ -1,15 +1,21 @@
 'use client';
 import styles from './Header.module.scss';
-import LogoHero from "../../../public/images/logoComEscritaFooter.svg";
-// import Image from 'next/image';  
+import Image from 'next/image';  
 
 const Header = () => {
   return (
     
     <section className={styles.headerInner}>
 
-        <a href="#" className={styles.logo}>
-        <LogoHero alt="Logo da advogada Maria Luiza Munhoz" className={styles.logoHero}/>
+        <a href="#">
+          <Image
+            src="/images/logoComEscritaFooter.svg"
+            alt="Logo da advogada Maria Luiza Munhoz"
+            width={429}
+            height={201}
+            className={styles.logoHero}
+            priority
+          />
         </a>
 
         <nav className={styles.nav}>

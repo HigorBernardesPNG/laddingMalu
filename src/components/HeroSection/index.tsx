@@ -1,29 +1,34 @@
 'use client';
 
 import styles from './HeroSection.module.scss';
-import LogoHero from "../../../public/images/logoHeroSection.svg";
+import Image from 'next/image';     
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { animateOnView } from '../../lib/fade-in-up';
 
 export default function HeroSection() {
   useEffect(() => {
-    return animateOnView({
-      selector: '[data-animate="hero"]',
-      animationClass: styles.animationViewer, // precisa existir no SCSS
-      threshold: 0.2,
-    });
-  }, []);
+  return animateOnView({
+    selector: '[data-animate="hero"]',
+    animationClass: styles.animationViewer,
+    threshold: 0.2,
+    // once: true, // opcional
+  });
+}, []);
 
   return (
     <section id="heroSection" className={styles.hero}>
       <div className={styles.container}>
-        <LogoHero
-          alt="Logo da advogada Maria Luiza Munhoz"
-          className={styles.logoHero}
-        />
+        <Image
+            src="/images/logoHeroSection.svg"
+            alt="Logo da advogada Maria Luiza Munhoz"
+            width={429}
+            height={201}
+            className={styles.logoHero}
+            priority
+          />
 
-        <div>
+        <div className={styles.container_titles}>
           <h1 className={styles.title} data-animate="hero">
             Advocacia objetiva, personalizada e eficiente
           </h1>

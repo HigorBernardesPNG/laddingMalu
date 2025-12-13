@@ -14,10 +14,20 @@
   justify-content: space-between;
 }
 
+
+.headerInner a {
+  display: flex;
+  align-items: center;
+}
+
 /* Logo */
 .logoHero {
-  display: block;
-  height: auto;                  /* ajusta pra caber na barra */
+  width: 12rem;
+  height: auto;  
+  
+   @include respond-to(sm) {
+    width: 8rem;
+  }/* ajusta pra caber na barra */
 }
 
 /* Navegação desktop */
