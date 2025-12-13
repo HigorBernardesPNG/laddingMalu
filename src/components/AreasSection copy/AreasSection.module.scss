@@ -1,0 +1,126 @@
+@import '../../styles/mixins';
+@import '../../styles/variables';
+
+@keyframes fade-in-up {
+    
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.animationViewer{
+
+  animation: fade-in-up 800ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    
+}
+
+.hero {
+  // padding: 3.5rem 5.5rem 0 0;
+  display: flex;
+  gap: 2rem;
+  background-color: $F3EFEA;
+  min-height: 100dvh;
+  text-align: center;
+  align-items: center;
+
+   @include respond-to(sm) {
+
+    display: none;
+
+  }
+}
+
+.estatuaJustica {
+
+  width: auto;
+  height: auto;
+
+}
+
+.container_estatua {
+  @include flex-direction;
+  gap: 2rem;
+  margin: 0 auto;
+  display: grid;
+  //  @include respond-to(xl) {
+  //  display: none;
+  // }
+}
+
+.container__titulos, .container__areasAtuacao {
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+.container__titulos {
+
+  gap: 1.2rem;
+  margin-bottom: 4rem;
+
+}
+
+.container__areasAtuacao{
+
+  gap: 2rem;
+
+}
+
+.container__sobre {
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem
+
+}
+
+.container__areas{
+
+  @include flex-center;
+  @include cantainer-areas;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  box-shadow: 0px 0px 8px 1px $dark-color;
+  background-color: $light-color;
+  padding: 32px 32px;
+  border-radius: 2px;
+  gap: 2rem;
+  p { font-size: $size-subtitule-heroSection; }
+
+}
+
+.container__areas:hover {
+
+  @include container-areas-hover;
+
+}
+
+.icon__areas {
+
+  
+
+}
+
+.ctaButton {
+  @include button-base;
+  width: auto;
+  font-size: .9rem;
+  color: $dark-color;
+  background: none;
+  transition: background-color 0.8s ease, color 0.8s ease;
+
+  &:hover {
+    background-color: $dark-color;
+    color: $primary-color;
+  }
+
+  .iconButton { width: 1.5rem; }
+}

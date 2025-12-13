@@ -9,11 +9,11 @@
   min-height: 100dvh;
   text-align: center;
 
-  // @include respond-to(md) {
+  @include respond-to(xl) {
 
-  //   // padding: 3.5rem 2.5rem 0 0;
+    display: none;
 
-  // }
+  }
 }
 
 .estatuaJustica {
@@ -27,7 +27,7 @@
   @include flex-direction;
   gap: 2rem;
   margin: 0 auto;
-  display: none;
+  display: grid;
   //  @include respond-to(xl) {
   //  display: none;
   // }
@@ -146,18 +146,4 @@
   font-weight: 400;
 }
 
-.ctaButton {
-  @include button-base;
-  width: auto;
-  font-size: .9rem;
-  color: $dark-color;
-  background: none;
-  transition: background-color 0.8s ease, color 0.8s ease;
 
-  &:hover {
-    background-color: $dark-color;
-    color: $primary-color;
-  }
-
-  .iconButton { width: 1.5rem; }
-}

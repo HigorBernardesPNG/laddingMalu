@@ -5,6 +5,7 @@ import ContatoSection from '@/components/ContatoSection';
 import Footer from '@/components/Footer';
 import Script from 'next/script';
 import Header from '@/components/Header';
+import AreasSectionDesktop from '@/components/AreasSection copy';
 // import RespSection from '@/components/RespSection';
 
 export default function Page() {
@@ -43,6 +44,7 @@ export default function Page() {
         <HeroSection />
         {/* <RespSection /> */}
         <AreasSection />
+        <AreasSectionDesktop />
         <SobreSection />
         <ContatoSection />
         <Footer />

@@ -1,11 +1,7 @@
 'use client';
 import { useState, useRef } from 'react';
 import styles from './AreasSection.module.scss';
-import IconButton from '../../assets/icons/iconButton.svg';
-import EstatuaJustica from '../../assets/icons/estatuaJustica.svg';
 import Image from 'next/image';
-import Link from 'next/link';
-
 
 type Item = {
   src: string;
@@ -112,18 +108,6 @@ export default function AreasSection() {
 
   return (
     <section id="areasSection" className={styles.hero}>
-      <div>
-        <EstatuaJustica alt="Um ícone de um balão de bate-papo" className={styles.estatuaJustica} />
-      </div>
-
-      <div>
-        <h1>
-          Soluções jurídicas práticas e eficazes
-        </h1>
-        <p>
-          Serviços completos com foco no melhor resultado para você.
-        </p>
-      </div>
 
       <div className={styles.container}>
         <h3 className={styles.titleSection}>Áreas de Atuação</h3>
@@ -187,13 +171,8 @@ export default function AreasSection() {
             </svg>
           </button>
         </div>
-        <Link href="#contatoSection">
-          <button className={styles.ctaButton}>
-            <IconButton alt="Um ícone de um balão de bate-papo" className={styles.iconButton} />
-            Saiba mais
-          </button>
-        </Link>
       </div>
+
     </section>
   );
 }
