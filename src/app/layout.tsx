@@ -11,57 +11,27 @@ export const metadata: Metadata = {
     template: "%s | Maria Luiza Munhoz",
   },
   description:
-    "Atendimento jurídico responsável e personalizado em Direito Civil, Direito de Família, Consumidor, Trabalhista e Direito Digital. Atendimento online em todo o Brasil.",
-  applicationName: "Maria Luiza Munhoz Advocacia",
-  authors: [{ name: "Maria Luiza Munhoz" }],
-  creator: "Maria Luiza Munhoz",
-  publisher: "Maria Luiza Munhoz Advocacia",
-  category: "serviços jurídicos",
-  keywords: [
-    "advogada",
-    "Maria Luiza Munhoz",
-    "direito civil",
-    "direito de família",
-    "direito do consumidor",
-    "direito trabalhista",
-    "direito digital",
-    "LGPD",
-    "consultoria jurídica",
-  ],
+    "Atendimento jurídico especializado em direito civil, família e consultoria preventiva. Agende sua consulta.",
   alternates: { canonical: "/" },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: siteConfig.url,
     title: "Advogada Maria Luiza Munhoz",
-    description: "Clareza jurídica para decisões importantes. Atendimento online em todo o Brasil.",
+    description:
+      "Consultoria e atendimento jurídico com orientação segura e objetiva.",
     images: [
       {
         url: "/images/banner.jpg",
         width: 280,
         height: 280,
-        alt: "Maria Luiza Munhoz Advocacia",
+        alt: "Marca Maria Luiza Munhoz",
       },
     ],
     siteName: siteConfig.name,
     locale: "pt_BR",
   },
-  twitter: {
-    card: "summary",
-    title: "Advogada Maria Luiza Munhoz",
-    description: "Clareza jurídica para decisões importantes.",
-    images: ["/images/banner.jpg"],
-  },
+  twitter: { card: "summary" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

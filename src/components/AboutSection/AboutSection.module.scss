@@ -2,21 +2,26 @@
 @use "../../styles/variables" as tokens;
 
 .section {
-  border-top: 1px solid rgb(181 139 88 / 48%);
-  border-bottom: 1px solid rgb(181 139 88 / 48%);
-  background: linear-gradient(100deg, #d8d6d4 0%, #e8e2dc 47%, #f3ece5 100%);
+  padding: 1.1rem 0;
+  border-top: 1px solid tokens.$color-gold-dark;
+  border-bottom: 1px solid tokens.$color-gold-dark;
+  background:
+    linear-gradient(100deg, #dedbd8 0%, #eee7e1 48%, #f5eee8 100%);
 }
 
 .content {
   display: grid;
-  grid-template-columns: 42% 58%;
-  align-items: stretch;
-  min-height: 19rem;
+  grid-template-columns: minmax(20rem, 0.87fr) minmax(25rem, 1.13fr);
+  align-items: center;
+  min-height: 18.75rem;
+  gap: clamp(3.5rem, 7vw, 6.5rem);
+  @include mixins.page-container;
 }
 
 .portraitFrame {
+  align-self: stretch;
   overflow: hidden;
-  min-height: 19rem;
+  min-height: 18.75rem;
   background: #cfd0d0;
 }
 
@@ -25,24 +30,25 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 24%;
+  object-position: 49% 24%;
   transform: scale(1.12);
   transform-origin: 50% 24%;
 }
 
 .biography {
-  align-self: center;
-  max-width: 42rem;
-  padding: 2.4rem clamp(2.7rem, 6vw, 5rem);
+  max-width: 38rem;
+  padding: 2rem 0;
 
   h2 {
     @include mixins.section-title;
 
-    span { color: tokens.$color-gold-dark; }
+    span {
+      color: tokens.$color-gold-dark;
+    }
 
     &::after {
-      margin-top: 1.2rem;
-      @include mixins.gold-rule(2.9rem);
+      margin-top: 1.45rem;
+      @include mixins.gold-rule(3.25rem);
     }
   }
 }
@@ -50,80 +56,84 @@
 .desktopDescription {
   display: flex;
   flex-direction: column;
-  margin-top: 1.35rem;
-  gap: 1rem;
-  font-size: 0.78rem;
-  line-height: 1.55;
+  margin-top: 1.75rem;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.72;
 }
 
-.mobileDescription { display: none; }
+.mobileDescription {
+  display: none;
+}
 
 @include mixins.respond-to(md) {
   .section {
-    padding: 2.25rem 0;
-    border: 0;
+    padding: 2.4rem 0;
     border-top: 0.65rem solid tokens.$color-background;
+    border-bottom: 0;
     background: tokens.$color-surface;
   }
 
   .content {
-    grid-template-columns: minmax(10rem, 0.72fr) minmax(0, 1.45fr);
-    align-items: center;
-    width: calc(100% - 4rem);
-    min-height: 17.5rem;
-    margin: 0 auto;
-    gap: 2.6rem;
+    grid-template-columns: minmax(10rem, 0.78fr) minmax(0, 1.42fr);
+    min-height: 18rem;
+    gap: 2.4rem;
   }
 
   .portraitFrame {
-    min-height: 15.8rem;
+    align-self: center;
+    min-height: 15.5rem;
     border: 1px solid tokens.$color-gold;
-    border-radius: 0.45rem;
-  }
-
-  .portrait {
-    object-position: 50% 23%;
-    transform: scale(1.25);
+    border-radius: 0.5rem;
   }
 
   .biography {
-    max-width: none;
     padding: 0;
 
-    h2 { font-size: clamp(1.9rem, 4.8vw, 2.6rem); }
+    h2 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+    }
   }
 
-  .desktopDescription { display: none; }
+  .desktopDescription {
+    display: none;
+  }
 
   .mobileDescription {
     display: block;
-    margin-top: 1rem;
-    font-size: 0.9rem;
-    line-height: 1.5;
+    margin-top: 1.25rem;
+    font-size: 0.83rem;
+    line-height: 1.55;
   }
 }
 
 @include mixins.respond-to(sm) {
-  .section { padding: 1.65rem 0; }
-
-  .content {
-    grid-template-columns: minmax(7rem, 0.72fr) minmax(0, 1.4fr);
-    width: calc(100% - 2.4rem);
-    min-height: 13.4rem;
-    gap: 1.45rem;
+  .section {
+    padding: 1.75rem 0;
   }
 
-  .portraitFrame { min-height: 12.2rem; }
+  .content {
+    grid-template-columns: minmax(7.5rem, 0.72fr) minmax(0, 1.28fr);
+    width: calc(100% - 1.75rem);
+    min-height: 14rem;
+    gap: 1.25rem;
+  }
+
+  .portraitFrame {
+    min-height: 12.75rem;
+  }
 
   .biography h2 {
-    font-size: 1.55rem;
+    font-size: 1.65rem;
 
-    &::after { margin-top: 0.72rem; width: 2.4rem; }
+    &::after {
+      margin-top: 0.8rem;
+    }
   }
 
   .mobileDescription {
-    margin-top: 0.8rem;
-    font-size: 0.68rem;
+    margin-top: 0.9rem;
+    font-size: 0.7rem;
     line-height: 1.48;
   }
 }

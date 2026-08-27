@@ -1,11 +1,10 @@
-import AboutSection from "@/components/AboutSection";
 import AreasSection from "@/components/AreasSection";
+import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import { siteConfig } from "@/config/site";
-import { practiceAreas } from "@/content/landing-page";
 
 export default function Page() {
   const jsonLd = {
@@ -14,7 +13,6 @@ export default function Page() {
     name: `${siteConfig.name} - Advocacia`,
     url: siteConfig.url,
     logo: `${siteConfig.url}/images/banner.jpg`,
-    image: `${siteConfig.url}/images/banner.jpg`,
     telephone: siteConfig.phone.international,
     email: siteConfig.email,
     address: {
@@ -24,13 +22,9 @@ export default function Page() {
       addressCountry: siteConfig.location.country,
     },
     sameAs: [siteConfig.social.instagram, siteConfig.social.linkedin],
-    areaServed: {
-      "@type": "Country",
-      name: "Brasil",
-    },
-    knowsAbout: practiceAreas.map((area) => area.title),
+    areaServed: "Brasil",
     description:
-      "Atendimento jurídico responsável e personalizado em Direito Civil, Família, Consumidor, Trabalhista e Direito Digital.",
+      "Atendimento jurídico em direito civil, família e consultoria preventiva.",
   };
 
   return (

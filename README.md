@@ -1,25 +1,12 @@
 # Landing Page - Maria Luiza Munhoz
 
-Landing page institucional em Next.js, reconstruída com base no layout visual aprovado para desktop e mobile.
+Landing page institucional desenvolvida em Next.js para apresentação da
+advogada Maria Luiza Munhoz, suas áreas de atuação e canais de contato.
 
-## Stack
+## Requisitos
 
-- Next.js 15
-- React 19
-- TypeScript
-- SCSS Modules
-- Fontsource (Inter + Playfair Display)
-
-## SEO preservado e organizado
-
-- Metadata do Next.js
-- canonical
-- robots.txt dinâmico
-- sitemap.xml dinâmico
-- Open Graph e Twitter Card
-- JSON-LD com `LegalService`
-- arquivo de verificação do Google em `public/`
-- conteúdo semântico com `header`, `main`, `section`, `h1/h2/h3` e `footer`
+- Node.js 20 ou superior
+- npm 10 ou superior
 
 ## Execução local
 
@@ -30,23 +17,24 @@ npm run dev
 
 A aplicação ficará disponível em `http://localhost:3000`.
 
-## Validação antes do deploy
+## Validação
 
 ```bash
 npm run check
 npm run build
 ```
 
-## Estrutura
+## Estrutura principal
 
 ```text
 src/
-├── app/          # rota, layout, metadata, sitemap e robots
-├── assets/       # ícones usados pelos componentes
-├── components/   # seções da landing page
-├── config/       # dados institucionais e links oficiais
-├── content/      # conteúdo estruturado
-└── styles/       # tokens, mixins e estilos globais
+├── app/          # Rota, layout, metadata, sitemap e robots
+├── assets/       # Ícones importados pelos componentes
+├── components/   # Seções e componentes reutilizáveis
+├── config/       # Dados institucionais e canais oficiais
+├── content/      # Conteúdo estruturado da landing page
+└── styles/       # Tokens, mixins e estilos globais
 ```
 
-Imagens utilizadas pela landing page ficam em `public/images`.
+Os elementos visuais estáticos utilizados diretamente por URL ficam em
+`public/images`.

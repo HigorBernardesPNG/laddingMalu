@@ -1,4 +1,4 @@
-import WhatsAppIcon from "@/assets/icons/whatsapp.svg";
+import ChatIcon from "@/assets/icons/iconButton.svg";
 import { ContactLink } from "@/components/ContactLink";
 import { whatsappUrl } from "@/config/site";
 import { contactMobileText, contactText } from "@/content/landing-page";
@@ -9,12 +9,16 @@ export function ContactSection() {
   return (
     <section id="contato" className={styles.section}>
       <div className={styles.card}>
-        <WhatsAppIcon className={styles.mobileIcon} aria-hidden="true" focusable="false" />
+        <ChatIcon
+          className={styles.mobileIcon}
+          aria-hidden="true"
+          focusable="false"
+        />
 
         <div className={styles.copy}>
           <h2>
             <span className={styles.desktopTitle}>
-              Seu caso merece uma<br /> orientação <em>segura e estratégica.</em>
+              Seu caso merece uma orientação <em>segura e estratégica.</em>
             </span>
             <span className={styles.mobileTitle}>Fale diretamente comigo.</span>
           </h2>
@@ -23,14 +27,19 @@ export function ContactSection() {
         </div>
 
         <div className={styles.action}>
-          <ContactLink className={styles.contactLink} href={whatsappUrl} external>
-            <span className={styles.desktopButtonText}>Solicitar atendimento pelo WhatsApp</span>
+          <ContactLink
+            className={styles.contactLink}
+            href={whatsappUrl}
+            external
+          >
+            <span className={styles.desktopButtonText}>
+              Solicitar atendimento pelo WhatsApp
+            </span>
             <span className={styles.mobileButtonText}>Falar pelo WhatsApp</span>
           </ContactLink>
 
           <p className={styles.serviceArea}>
-            <span className={styles.pin} aria-hidden="true">⌖</span>
-            Atendimento online em todo o Brasil
+            <span aria-hidden="true">⌖</span> Atendimento online em todo o Brasil
           </p>
         </div>
       </div>

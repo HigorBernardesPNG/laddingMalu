@@ -14,7 +14,6 @@
 
 html {
   scroll-behavior: smooth;
-  background: tokens.$color-background;
 }
 
 body {
@@ -41,11 +40,6 @@ select {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
-}
-
-img,
-svg {
-  max-width: 100%;
 }
 
 section {
@@ -75,8 +69,13 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import WhatsAppIcon from "@/assets/icons/whatsapp.svg";
+import ChatIcon from "@/assets/icons/iconButton.svg";
 
 type ContactLinkProps = {
   children: ReactNode;
@@ -23,7 +23,7 @@ export function ContactLink({
         ? { target: "_blank", rel: "noopener noreferrer" }
         : undefined)}
     >
-      <WhatsAppIcon aria-hidden="true" focusable="false" />
+      <ChatIcon aria-hidden="true" focusable="false" />
       {children}
     </a>
   );
