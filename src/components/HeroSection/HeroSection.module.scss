@@ -2,52 +2,137 @@
 @use "../../styles/variables" as tokens;
 
 .section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100dvh;
-  background-image: url("/images/areaInicial.svg");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  text-align: center;
-  @include mixins.section-padding;
+  overflow: hidden;
+  border-bottom: 1px solid tokens.$color-border-soft;
+  background:
+    radial-gradient(circle at 18% 30%, rgb(255 255 255 / 95%), transparent 42%),
+    tokens.$color-surface;
 }
 
 .content {
-  @include mixins.centered-column;
-  gap: clamp(1.5rem, 8vw, 8.0625rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.9fr);
+  align-items: stretch;
+  width: min(100%, 96rem);
+  min-height: min(49rem, calc(100dvh - 6.75rem));
   margin: 0 auto;
 }
 
-.logo {
-  width: 24rem;
-
-  @include mixins.respond-to(md) {
-    width: 16rem;
-  }
+.introduction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 47rem;
+  padding: 5rem clamp(2rem, 7vw, 7rem);
 }
 
 .title {
-  color: tokens.$color-text-muted;
+  color: tokens.$color-ink;
+  font-family: tokens.$font-display;
   font-size: tokens.$font-size-hero-title;
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+
+  span {
+    color: tokens.$color-accent;
+  }
 }
 
 .subtitle {
-  color: tokens.$color-text-muted;
-  font-size: tokens.$font-size-hero-subtitle;
+  max-width: 26rem;
+  margin-top: 4.25rem;
+  padding-top: 1.75rem;
+  color: tokens.$color-ink;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.55;
+
+  &::before {
+    position: absolute;
+    width: 4rem;
+    height: 1px;
+    margin-top: -1.75rem;
+    background: tokens.$color-accent;
+    content: "";
+  }
 }
 
 .contactLink {
-  width: auto;
-  background: tokens.$color-ink;
-  color: tokens.$color-surface-muted;
-  font-size: 1rem;
-  transition: border-color 0.8s ease, color 0.8s ease;
+  margin-top: 2.75rem;
+  background: tokens.$color-accent;
+  color: tokens.$color-surface;
+  font-size: 0.95rem;
+  transition: background-color 180ms ease, transform 180ms ease;
   @include mixins.contact-link;
 
   &:hover {
-    border-color: tokens.$color-accent;
-    color: tokens.$color-accent;
+    background: tokens.$color-accent-dark;
+    transform: translateY(-2px);
+  }
+}
+
+.portraitWrapper {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 42rem;
+  background:
+    linear-gradient(90deg, rgb(250 248 244 / 35%), transparent 24%),
+    #d7d2cd;
+}
+
+.portrait {
+  width: min(100%, 36rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@include mixins.respond-to(md) {
+  .content {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .introduction {
+    min-height: 29rem;
+    padding: 3.5rem 2rem 2rem;
+  }
+
+  .title {
+    max-width: 35rem;
+    font-size: clamp(2.8rem, 12vw, 4.6rem);
+  }
+
+  .subtitle {
+    margin-top: 2.75rem;
+  }
+
+  .portraitWrapper {
+    min-height: 29rem;
+    background: linear-gradient(to bottom, tokens.$color-surface 0%, #d7d2cd 20%);
+  }
+
+  .portrait {
+    width: min(100%, 29rem);
+    height: 36rem;
+    object-position: center 10%;
+  }
+}
+
+@include mixins.respond-to(sm) {
+  .introduction {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .title {
+    font-size: clamp(2.65rem, 14vw, 4rem);
+  }
+
+  .contactLink {
+    width: 100%;
   }
 }

@@ -1,5 +1,7 @@
-import Logo from "@/assets/icons/logoHeroSection.svg";
+import Image from "next/image";
+
 import { ContactLink } from "@/components/ContactLink";
+import { whatsappUrl } from "@/config/site";
 
 import styles from "./HeroSection.module.scss";
 
@@ -7,25 +9,33 @@ export function HeroSection() {
   return (
     <section id="inicio" className={styles.section}>
       <div className={styles.content}>
-        <Logo
-          aria-label="Maria Luiza Munhoz, advogada, OAB/SP 508.008"
-          className={styles.logo}
-          role="img"
-        />
-
-        <div>
+        <div className={styles.introduction}>
           <h1 className={styles.title}>
-            Advocacia objetiva, personalizada e eficiente
+            Clareza jurídica para <span>decisões</span> importantes.
           </h1>
           <p className={styles.subtitle}>
-            Atendimento jurídico em diversas áreas, com foco na solução e no
-            rigor técnico
+            Atuação responsável, técnica e personalizada.
           </p>
+
+          <ContactLink
+            className={styles.contactLink}
+            href={whatsappUrl}
+            external
+          >
+            Solicitar atendimento
+          </ContactLink>
         </div>
 
-        <ContactLink className={styles.contactLink} href="#contato">
-          Solicitar consulta
-        </ContactLink>
+        <div className={styles.portraitWrapper}>
+          <Image
+            className={styles.portrait}
+            src="/images/fotoDaProfissional.svg"
+            alt="Maria Luiza Munhoz em retrato profissional"
+            width={519}
+            height={770}
+            priority
+          />
+        </div>
       </div>
     </section>
   );

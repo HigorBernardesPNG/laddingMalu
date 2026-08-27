@@ -21,7 +21,7 @@
 }
 
 @mixin section-padding {
-  padding: 3.5rem 5.5rem;
+  padding: clamp(4.5rem, 8vw, 7rem) max(1.5rem, calc((100vw - tokens.$content-width) / 2));
 
   @include respond-to(md) {
     padding: 2.5rem 1rem;
@@ -44,14 +44,15 @@
   align-items: center;
   justify-content: center;
   gap: tokens.$space-md;
-  padding: tokens.$space-sm;
-  border: 1px solid tokens.$color-border;
-  border-radius: tokens.$radius-sm;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.2rem;
   font-weight: 600;
   cursor: pointer;
 
   svg {
-    width: 1.5rem;
+    width: 1.35rem;
   }
 }
 

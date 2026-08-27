@@ -2,6 +2,7 @@ import AreasSection from "@/components/AreasSection";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import { siteConfig } from "@/config/site";
 
@@ -32,6 +33,8 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+
+      <Header />
 
       <main>
         <HeroSection />

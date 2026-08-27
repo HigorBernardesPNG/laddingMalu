@@ -2,42 +2,108 @@
 @use "../../styles/variables" as tokens;
 
 .footer {
-  background-color: tokens.$color-ink;
-  color: tokens.$color-surface;
-  text-align: center;
-  @include mixins.section-padding;
-
-  @include mixins.respond-to(md) {
-    padding: 3.5rem 1.5rem;
-  }
+  background: #1d1d1d;
+  color: #f1ede7;
 }
 
 .content {
-  @include mixins.centered-column;
-  gap: tokens.$space-md;
+  display: grid;
+  grid-template-columns: 0.9fr 0.85fr 1fr;
+  align-items: center;
+  width: min(100% - 3rem, tokens.$content-width);
+  min-height: 14rem;
+  margin: 0 auto;
+  gap: clamp(2rem, 5vw, 5rem);
 }
 
-.copyright {
-  font-size: tokens.$font-size-body-large;
-}
-
-.legalInformation {
+.brandColumn {
   display: flex;
-  gap: tokens.$space-md;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
 
-  @include mixins.respond-to(md) {
-    flex-direction: column;
-    align-items: center;
+  > img {
+    width: min(100%, 19rem);
+    height: auto;
   }
 }
 
-.disclaimer {
-  width: 24rem;
-  font-size: tokens.$font-size-body;
-  font-weight: 300;
+.socialLinks {
+  display: flex;
+  gap: 1rem;
 
-  @include mixins.respond-to(md) {
-    width: auto;
-    padding: 0 tokens.$space-md;
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: tokens.$color-accent-soft;
+  }
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  font-style: normal;
+  font-size: 0.82rem;
+  line-height: 1.45;
+
+  a:hover {
+    color: tokens.$color-accent-soft;
+  }
+}
+
+.legalInformation {
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.disclaimer {
+  max-width: 24rem;
+}
+
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100% - 3rem, tokens.$content-width);
+  min-height: 4.5rem;
+  margin: 0 auto;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  color: #aaa6a1;
+  font-size: 0.72rem;
+}
+
+@include mixins.respond-to(md) {
+  .content {
+    grid-template-columns: 1fr;
+    padding: 3.5rem 0;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .brandColumn,
+  .contactDetails {
+    align-items: center;
+  }
+
+  .legalInformation {
+    justify-self: center;
+  }
+
+  .bottomBar {
+    flex-direction: column;
+    justify-content: center;
+    min-height: 6rem;
+    padding: 1.25rem 0;
+    gap: 0.5rem;
+    text-align: center;
   }
 }

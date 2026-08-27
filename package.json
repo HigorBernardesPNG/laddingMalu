@@ -11,6 +11,8 @@
     "check": "npm run typecheck && npm run lint"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.2.6",
+    "@fontsource/playfair-display": "^5.2.6",
     "next": "15.5.24",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"

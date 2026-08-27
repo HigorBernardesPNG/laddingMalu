@@ -7,6 +7,7 @@ export const siteConfig = {
   oab: "OAB/SP 508.008",
   url: "https://mlmunhoz.adv.br",
   email: "marialuizamunhoz@hotmail.com",
+  secondaryEmail: "jlmvendas@hotmail.com",
   phone: {
     display: "(67) 98118-2850",
     international: "+55 67 98118-2850",

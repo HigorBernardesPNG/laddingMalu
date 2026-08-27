@@ -64,8 +64,10 @@ export const practiceAreas: PracticeArea[] = [
   },
 ];
 
-export const aboutText =
-  "Maria Luiza Munhoz é graduada em Direito pela Universidade Estadual de Mato Grosso do Sul (UEMS). Possui formação complementar em Processo Civil pela Fundação Getulio Vargas (FGV), bem como em Direito Digital e Lei Geral de Proteção de Dados (LGPD) pela Pontifícia Universidade Católica do Rio Grande do Sul (PUCRS). Inscrita na OAB/SP sob o nº 508.008, atua em todo o Brasil com responsabilidade e comprometimento na condução de demandas jurídicas diversas, oferecendo soluções objetivas, seguras e alinhadas à ética profissional.";
+export const aboutParagraphs = [
+  "Maria Luiza Munhoz é graduada em Direito pela Universidade Estadual de Mato Grosso do Sul (UEMS). Possui formação complementar em Processo Civil pela Fundação Getulio Vargas (FGV), bem como em Direito Digital e Lei Geral de Proteção de Dados (LGPD) pela Pontifícia Universidade Católica do Rio Grande do Sul (PUCRS).",
+  "Inscrita na OAB/SP sob o nº 508.008, atua em todo o Brasil com responsabilidade e comprometimento na condução de demandas jurídicas diversas, oferecendo soluções objetivas, seguras e alinhadas à ética profissional.",
+];
 
 export const contactText =
-  "Para dúvidas iniciais, agendamento de consultas ou início do atendimento jurídico, entre em contato diretamente pelo WhatsApp. O primeiro passo para a solução do seu caso pode começar com uma conversa segura e orientada.";
+  "Converse diretamente com a advogada para apresentar sua situação e entender os próximos passos.";
