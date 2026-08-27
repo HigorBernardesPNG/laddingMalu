@@ -1,68 +1,21 @@
-// _variables.scss
-// Colors
+$color-background: #f7f3ee;
+$color-surface: #fbf8f4;
+$color-surface-soft: #eee8e0;
+$color-ink: #232323;
+$color-text: #303030;
+$color-text-muted: #6c6762;
+$color-gold: #b58b58;
+$color-gold-dark: #a8753f;
+$color-gold-light: #d7bc99;
+$color-border-soft: #d8c1a4;
+$color-footer: #242424;
 
-$F3EFEA: #F3EFEA;
-$F6EEE2: #F6EEE2;
-$FEFCF7: #FEFCF7;
-$BAA78D: #BAA78D;
+$font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+$font-body: "Inter", Arial, sans-serif;
 
-$DFD0BD: #DFD0BD;
-$DFD1BE: #DFD1BE;
+$content-width: 74rem;
 
-$dark-color: #303130;
-$primary-color: $BAA78D;
-$light-gray: $F3EFEA;
-$light-color: $F6EEE2;
-
-// Backgrounds-Windows
-    // Header
-        // $backgound-Header: ;
-    // HeroSection
-        $background-HeroSection: $F3EFEA;
-    // AreasSection
-        $backgound-AreasSection: $FEFCF7;
-            $backgound-AreasSection-Lateral: $BAA78D;
-    // ContatoSection
-        $backgound-ContatoSection: $FEFCF7;
-            $backgound-ContatoSection-BlocoUm: $FEFCF7;
-            $backgound-ContatoSection-BlocoDois: $BAA78D;
-    // Footer
-        $backgound-Footer: $F3EFEA;
-
-$paragraph-color: $dark-color;
-
-// Backgrounds-Buttons
-    $Button0: $DFD0BD;
-    $Button1: $DFD1BE;
-    $Button2: $BAA78D;
-
-// Fonts
-$font-base: 'Sora', sans-serif;
-$font-explanatory: 'inter', sans-serif;
-$font-faustina: 'Faustina', sans-serif;
-$size-base: clamp(1.25rem, 1.5vw, 1.75rem);                  // 20px ~ 28px
-$size-text-block: clamp(0.875rem, 1vw, 1rem);                // 14px ~ 16px
-$size-titule-heroSection: clamp(1.8rem, 3vw, 2rem);          // 32px ~ 40px
-$size-subtitule-heroSection: clamp(1rem, 1.5vw, 1.25rem);    // 16px ~ 20px
-$size-titule-areasSection: clamp(0.25rem, 2vw, 1.2rem);     // 28px ~ 30px
-$size-subtitule-areasSection: clamp(0.25rem, 2vw, 1rem);     // 28px ~ 30px
-
-// font-weigh
-$font-light: 500;
-$font-regular: 500;
-$font-strong: 900;
-
-// font-color
-$font-color: #2C2C2C;
-
-// Spacing
-$spacing-xs: 4px;
-$spacing-sm: 8px;
-$spacing-md: 16px;
-$spacing-lg: 32px;
-$spacing-xl: 64px;
-
-// Border
-$border-radius8: 8px;
-$border-radius16: 16px;
-$border-radius32: 32px;
+$breakpoint-sm: 480px;
+$breakpoint-md: 800px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;

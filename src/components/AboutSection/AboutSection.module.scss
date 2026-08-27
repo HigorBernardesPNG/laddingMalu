@@ -1,0 +1,129 @@
+@use "../../styles/mixins" as mixins;
+@use "../../styles/variables" as tokens;
+
+.section {
+  border-top: 1px solid rgb(181 139 88 / 48%);
+  border-bottom: 1px solid rgb(181 139 88 / 48%);
+  background: linear-gradient(100deg, #d8d6d4 0%, #e8e2dc 47%, #f3ece5 100%);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: stretch;
+  min-height: 19rem;
+}
+
+.portraitFrame {
+  overflow: hidden;
+  min-height: 19rem;
+  background: #cfd0d0;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  transform: scale(1.12);
+  transform-origin: 50% 24%;
+}
+
+.biography {
+  align-self: center;
+  max-width: 42rem;
+  padding: 2.4rem clamp(2.7rem, 6vw, 5rem);
+
+  h2 {
+    @include mixins.section-title;
+
+    span { color: tokens.$color-gold-dark; }
+
+    &::after {
+      margin-top: 1.2rem;
+      @include mixins.gold-rule(2.9rem);
+    }
+  }
+}
+
+.desktopDescription {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.35rem;
+  gap: 1rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.mobileDescription { display: none; }
+
+@include mixins.respond-to(md) {
+  .section {
+    padding: 2.25rem 0;
+    border: 0;
+    border-top: 0.65rem solid tokens.$color-background;
+    background: tokens.$color-surface;
+  }
+
+  .content {
+    grid-template-columns: minmax(10rem, 0.72fr) minmax(0, 1.45fr);
+    align-items: center;
+    width: calc(100% - 4rem);
+    min-height: 17.5rem;
+    margin: 0 auto;
+    gap: 2.6rem;
+  }
+
+  .portraitFrame {
+    min-height: 15.8rem;
+    border: 1px solid tokens.$color-gold;
+    border-radius: 0.45rem;
+  }
+
+  .portrait {
+    object-position: 50% 23%;
+    transform: scale(1.25);
+  }
+
+  .biography {
+    max-width: none;
+    padding: 0;
+
+    h2 { font-size: clamp(1.9rem, 4.8vw, 2.6rem); }
+  }
+
+  .desktopDescription { display: none; }
+
+  .mobileDescription {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+@include mixins.respond-to(sm) {
+  .section { padding: 1.65rem 0; }
+
+  .content {
+    grid-template-columns: minmax(7rem, 0.72fr) minmax(0, 1.4fr);
+    width: calc(100% - 2.4rem);
+    min-height: 13.4rem;
+    gap: 1.45rem;
+  }
+
+  .portraitFrame { min-height: 12.2rem; }
+
+  .biography h2 {
+    font-size: 1.55rem;
+
+    &::after { margin-top: 0.72rem; width: 2.4rem; }
+  }
+
+  .mobileDescription {
+    margin-top: 0.8rem;
+    font-size: 0.68rem;
+    line-height: 1.48;
+  }
+}
