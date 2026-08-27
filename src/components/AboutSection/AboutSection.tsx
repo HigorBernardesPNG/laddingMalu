@@ -13,7 +13,7 @@ export function AboutSection() {
             className={styles.portrait}
             src="/images/segundaFotoDaProfissional.png"
             alt="Maria Luiza Munhoz em retrato profissional"
-            width={519}
+            width={719}
             height={770}
           />
         </div>

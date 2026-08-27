@@ -39,7 +39,7 @@ export function ContactSection() {
           </ContactLink>
 
           <p className={styles.serviceArea}>
-            <span aria-hidden="true">⌖</span> Atendimento online em todo o Brasil
+             Atendimento online em todo o Brasil
           </p>
         </div>
       </div>
