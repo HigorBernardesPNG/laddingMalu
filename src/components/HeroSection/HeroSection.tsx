@@ -11,26 +11,25 @@ export function HeroSection() {
       <div className={styles.content}>
         <div className={styles.copy}>
           <h1 className={styles.title}>
-            Clareza jurídica para <span>decisões</span> importantes.
+            Clareza jurídica <br />
+            para <span>decisões</span> <br />
+            importantes.
           </h1>
+
           <p className={styles.subtitle}>
-            Atuação responsável, técnica e personalizada.
+            Atuação responsável, técnica<br className={styles.desktopBreak} /> e personalizada.
           </p>
 
-          <ContactLink
-            className={styles.contactLink}
-            href={whatsappUrl}
-            external
-          >
+          <ContactLink className={styles.contactLink} href={whatsappUrl} external>
             Solicitar atendimento
           </ContactLink>
         </div>
 
-        <div className={styles.portraitFrame}>
+        <div className={styles.portraitFrame} aria-hidden="true">
           <Image
             className={styles.portrait}
             src="/images/fotoDaProfissional.svg"
-            alt="Maria Luiza Munhoz em retrato profissional"
+            alt=""
             width={519}
             height={770}
             priority
