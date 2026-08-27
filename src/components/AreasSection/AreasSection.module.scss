@@ -1,151 +1,157 @@
-@import '../../styles/mixins';
-@import '../../styles/variables';
+@use "../../styles/mixins" as mixins;
+@use "../../styles/variables" as tokens;
 
-.hero {
-  @include grid-desktop;
+.section {
   display: flex;
-  background-color: $light-gray;
   min-height: 100dvh;
+  background-color: tokens.$color-surface-muted;
   text-align: center;
+  @include mixins.section-padding;
 
-  @include respond-to(md) {
-
+  @include mixins.respond-to(md) {
     padding: 3.5rem 2.5rem;
-
   }
 }
 
-.container {
-  @include flex-direction;
-  gap: 2rem;
+.content {
+  @include mixins.centered-column;
+  gap: tokens.$space-lg;
   margin: 0 auto;
 }
 
-.titleSection {
-  color: $dark-color;
-  font-size: $size-titule-areasSection;
-  border-bottom: 2px solid $dark-color;
+.sectionTitle {
   display: inline-block;
-  margin-bottom: 4px;
+  margin-bottom: tokens.$space-xs;
+  border-bottom: 2px solid tokens.$color-ink;
+  color: tokens.$color-ink;
+  font-size: tokens.$font-size-section-title;
 }
 
-/* ====== CARDS ====== */
-/* Base (MOBILE-FIRST): 1 coluna, mas só o ativo aparece */
-.cardsWrap {
+.practiceAreas {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
-  touch-action: pan-y; /* permite rolagem vertical; bloqueamos horizontal via preventDefault quando swiping */
+  gap: tokens.$space-md;
+  touch-action: pan-y;
 }
 
-/* Card base (mantidos) */
-.containerAreas {
-  @include flex-center;
+.practiceArea {
+  @include mixins.flex-center;
   flex-direction: column;
   width: 100%;
-  box-shadow: 0px 0px 8px 1px $dark-color;
-  background-color: $light-color;
-  padding: 32px 32px;
+  min-height: 22.5rem;
+  padding: 2rem;
+  gap: tokens.$space-lg;
   border-radius: 2px;
-  gap: 2rem;
-  min-height: 360px; /* evita pulo no mobile */
-  will-change: transform; /* micro-otimização caso queira animar translateX depois */
-
-  p { font-size: $size-subtitule-heroSection; }
+  background-color: tokens.$color-surface;
+  box-shadow: 0 0 8px 1px tokens.$color-ink;
 }
 
-/* Lógica do “carrossel” (apenas no mobile por padrão) */
-.isInactive { display: none; }
-.isActive { display: flex; }
+.inactiveArea {
+  display: none;
+}
 
-/* ====== CONTROLES (apenas no mobile) ====== */
-.controls {
+.activeArea {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .75rem;
-  margin-top: .5rem;
 }
 
-.navBtn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(0,0,0,.2);
-  background: $light-color;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-  transition: transform .15s ease, background-color .2s ease, border-color .2s ease;
-
-  &:hover { transform: translateY(-1px); }
-  &:active { transform: translateY(0); }
-  &:hover { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.3); }
+.areaTitle {
+  color: tokens.$color-ink;
+  font-family: tokens.$font-body;
+  font-size: tokens.$font-size-hero-subtitle;
+  font-weight: 700;
 }
 
-.navBtnLeft {}
-.navBtnRight {}
-
-.navIcon {
-  width: 18px;
-  height: 18px;
-  display: block;
-  color: $dark-color;
-}
-
-/* Dots */
-.dots {
-  display: flex;
-  gap: .5rem;
-  align-items: center;
-  justify-content: center;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(0,0,0,.25);
-  border: none;
-  cursor: pointer;
-}
-
-.dotActive { background: $dark-color; }
-
-/* ====== DESKTOP (>= 768px): SEM carrossel ====== */
-@media (min-width: 768px) {
-  .cardsWrap {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-
-  .isInactive, .isActive { display: block; } /* todos visíveis */
-  .controls { display: none; }               /* esconde setas e dots */
-}
-
-/* ====== Tipografia + CTA (mantidos) ====== */
-.title { @include titule-base; }
-
-.paragraph {
-  color: $background-one;
-  font-size: $size-text-block;
+.areaDescription {
+  color: tokens.$color-background-dark;
+  font-size: tokens.$font-size-body;
   font-weight: 400;
 }
 
-.ctaButton {
-  @include button-base;
-  width: auto;
-  font-size: .9rem;
-  color: $dark-color;
-  background: none;
-  transition: background-color 0.8s ease, color 0.8s ease;
+.carouselControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.navigationButton {
+  @include mixins.flex-center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 20%);
+  border-radius: 50%;
+  background: tokens.$color-surface;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease,
+    border-color 0.2s ease;
 
   &:hover {
-    background-color: $dark-color;
-    color: $primary-color;
+    border-color: rgb(0 0 0 / 30%);
+    background: rgb(0 0 0 / 4%);
+    transform: translateY(-1px);
   }
 
-  .iconButton { width: 1.5rem; }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.navigationIcon {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: tokens.$color-ink;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.paginationDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 25%);
+  cursor: pointer;
+}
+
+.activePaginationDot {
+  background: tokens.$color-ink;
+}
+
+.contactLink {
+  width: auto;
+  background: none;
+  color: tokens.$color-ink;
+  font-size: 0.9rem;
+  transition: background-color 0.8s ease, color 0.8s ease;
+  @include mixins.contact-link;
+
+  &:hover {
+    background-color: tokens.$color-ink;
+    color: tokens.$color-accent;
+  }
+}
+
+@media (min-width: 768px) {
+  .practiceAreas {
+    grid-template-columns: repeat(3, 1fr);
+    gap: tokens.$space-lg;
+  }
+
+  .inactiveArea,
+  .activeArea {
+    display: flex;
+  }
+
+  .carouselControls {
+    display: none;
+  }
 }

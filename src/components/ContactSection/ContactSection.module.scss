@@ -1,0 +1,109 @@
+@use "../../styles/mixins" as mixins;
+@use "../../styles/variables" as tokens;
+
+.section {
+  display: flex;
+  margin: 7.9375rem 5.5rem;
+  border-radius: tokens.$radius-lg;
+  background-color: tokens.$color-surface-muted;
+  text-align: center;
+  @include mixins.section-padding;
+
+  @include mixins.respond-to(md) {
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: 0;
+  }
+}
+
+.content {
+  display: flex;
+
+  @include mixins.respond-to(md) {
+    flex-direction: column-reverse;
+  }
+}
+
+.contactPrompt {
+  @include mixins.flex-center;
+  flex-direction: column;
+  width: 100%;
+  padding: 3rem;
+  gap: 4.5rem;
+  border-radius: tokens.$radius-md 0 0 tokens.$radius-md;
+  background-color: tokens.$color-background-dark;
+  box-shadow: 2px 2px 8px rgb(255 255 255 / 51%);
+
+  @include mixins.respond-to(md) {
+    border-radius: 0 0 tokens.$radius-md tokens.$radius-md;
+  }
+
+  p {
+    color: tokens.$color-text-muted;
+    font-size: tokens.$font-size-hero-subtitle;
+    font-weight: 500;
+    text-align: justify;
+
+    @include mixins.respond-to(md) {
+      text-align: center;
+    }
+  }
+}
+
+.contactDetails {
+  @include mixins.flex-center;
+  flex-direction: column;
+  width: 100%;
+  padding: 2rem;
+  gap: tokens.$space-lg;
+  border-radius: 0 tokens.$radius-md tokens.$radius-md 0;
+  background-color: tokens.$color-surface;
+  box-shadow: 2px 2px 8px rgb(255 255 255 / 51%);
+
+  @include mixins.respond-to(md) {
+    border-radius: tokens.$radius-md tokens.$radius-md 0 0;
+  }
+}
+
+.contactLink {
+  width: auto;
+  background-color: tokens.$color-accent;
+  color: tokens.$color-ink;
+  font-size: 0.9rem;
+  transition: transform 0.4s ease;
+  @include mixins.contact-link;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: tokens.$space-md;
+  gap: 0.5rem;
+  border-bottom: 3px solid tokens.$color-ink;
+  font-style: normal;
+  font-size: tokens.$font-size-body;
+  font-weight: 500;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-lg;
+}
+
+.socialIcon {
+  width: 2.5rem;
+  padding: 0 0.4rem 0.1rem;
+  color: tokens.$color-ink;
+  transition: transform 0.8s ease;
+
+  &:hover {
+    border-bottom: 3px solid tokens.$color-ink;
+    cursor: pointer;
+    transform: scale(1.15);
+  }
+}

@@ -1,66 +1,53 @@
-@import '../../styles/mixins';
-@import '../../styles/variables';
+@use "../../styles/mixins" as mixins;
+@use "../../styles/variables" as tokens;
 
-.hero {
-  @include grid-desktop;
+.section {
   display: flex;
   align-items: center;
   justify-content: center;
-  // background-color: $background-one;
-  background-image: url(/images/areaInicial.svg);
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
   min-height: 100dvh;
-  // width: 100dvh;
+  background-image: url("/images/areaInicial.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   text-align: center;
+  @include mixins.section-padding;
 }
 
-.logoHero {
-
-  width: 24rem;
-
-  @include respond-to(md) {
-    width: 16rem;
-  }
-
-}
-
-.container {
-  @include flex-direction;
-  gap: clamp(24px, 8vw, 129px);
+.content {
+  @include mixins.centered-column;
+  gap: clamp(1.5rem, 8vw, 8.0625rem);
   margin: 0 auto;
 }
 
+.logo {
+  width: 24rem;
+
+  @include mixins.respond-to(md) {
+    width: 16rem;
+  }
+}
+
 .title {
-  color: $paragraph-color;
-  font-size: $size-titule-heroSection;
+  color: tokens.$color-text-muted;
+  font-size: tokens.$font-size-hero-title;
 }
 
 .subtitle {
-  color: $paragraph-color;
-  font-size: $size-subtitule-heroSection;
+  color: tokens.$color-text-muted;
+  font-size: tokens.$font-size-hero-subtitle;
 }
 
-.ctaButton {
-  @include button-base;
+.contactLink {
   width: auto;
+  background: tokens.$color-ink;
+  color: tokens.$color-surface-muted;
   font-size: 1rem;
-  color: $light-gray;
-  background: $dark-color;
-  // transition: transform 0.4s ease, border-color 0.4s ease;
-  transition: background-color 0.8s ease, border 0.8s ease;
+  transition: border-color 0.8s ease, color 0.8s ease;
+  @include mixins.contact-link;
 
-   &:hover {
-
-    border-color: $primary-color;
-    color: $primary-color;
-
-  }
-
-  .iconButton {
-
-  width: 1.5rem;
-
+  &:hover {
+    border-color: tokens.$color-accent;
+    color: tokens.$color-accent;
   }
 }
