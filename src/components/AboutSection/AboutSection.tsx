@@ -11,7 +11,7 @@ export function AboutSection() {
         <div className={styles.portraitFrame}>
           <Image
             className={styles.portrait}
-            src="/images/fotoDaProfissional.svg"
+            src="/images/segundaFotoDaProfissional.png"
             alt="Maria Luiza Munhoz em retrato profissional"
             width={519}
             height={770}
