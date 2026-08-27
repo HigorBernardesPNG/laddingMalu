@@ -1,77 +1,43 @@
-@import '../../styles/mixins';
-@import '../../styles/variables';
+@use "../../styles/mixins" as mixins;
+@use "../../styles/variables" as tokens;
 
-.hero {
-  @include grid-desktop;
-  // display: flex;
-  // align-items: center;
-  // justify-content: center;
-  background-color: $dark-color;
+.footer {
+  background-color: tokens.$color-ink;
+  color: tokens.$color-surface;
   text-align: center;
-  color: $light-color;
+  @include mixins.section-padding;
 
-  @include respond-to(md) {
-
+  @include mixins.respond-to(md) {
     padding: 3.5rem 1.5rem;
-
   }
 }
 
-.containerHero {
+.content {
+  @include mixins.centered-column;
+  gap: tokens.$space-md;
+}
 
+.copyright {
+  font-size: tokens.$font-size-body-large;
+}
+
+.legalInformation {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 1rem;
+  gap: tokens.$space-md;
 
-  .direitoReservado {
-
-    font-size: $size-base;
-
-    p {
-
-    font-weight: bold;
-
-    }
-
-  }
-
-  .caraterInformativo {
-
-    font-size: $size-text-block;
-
-    @include respond-to(md) {
-
-    padding: 0 1rem;
-
-    }
-
-  }
-
-}
-
-.containerParagrafoImagem {
-
-  display: flex ;
-  gap: 1rem;
-
-  @include respond-to(md) {
-
+  @include mixins.respond-to(md) {
     flex-direction: column;
     align-items: center;
-
   }
-
 }
 
-.containerParagrafoImagem p {
-
+.disclaimer {
   width: 24rem;
-  font-weight: lighter !important;
+  font-size: tokens.$font-size-body;
+  font-weight: 300;
 
+  @include mixins.respond-to(md) {
+    width: auto;
+    padding: 0 tokens.$space-md;
+  }
 }
-
-// .container {
-//   @include flex-direction;
-// }
