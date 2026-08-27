@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { CSSProperties, TouchEvent } from "react";
 import { useRef, useState } from "react";
 
 import { practiceAreas } from "@/content/landing-page";
@@ -13,6 +14,10 @@ const SWIPE_CHANGE_THRESHOLD = 40;
 type TouchOrigin = {
   x: number;
   y: number;
+};
+
+type CarouselStyle = CSSProperties & {
+  "--active-index": number;
 };
 
 export function AreasSection() {
@@ -34,15 +39,14 @@ export function AreasSection() {
     );
   };
 
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     const touch = event.touches[0];
-
     touchOrigin.current = { x: touch.clientX, y: touch.clientY };
     horizontalDelta.current = 0;
     isHorizontalSwipe.current = false;
   };
 
-  const handleTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+  const handleTouchMove = (event: TouchEvent<HTMLDivElement>) => {
     if (!touchOrigin.current) return;
 
     const touch = event.touches[0];
@@ -64,12 +68,10 @@ export function AreasSection() {
   };
 
   const handleTouchEnd = () => {
-    if (isHorizontalSwipe.current) {
-      if (horizontalDelta.current <= -SWIPE_CHANGE_THRESHOLD) {
-        showNextArea();
-      } else if (horizontalDelta.current >= SWIPE_CHANGE_THRESHOLD) {
-        showPreviousArea();
-      }
+    if (horizontalDelta.current <= -SWIPE_CHANGE_THRESHOLD) {
+      showNextArea();
+    } else if (horizontalDelta.current >= SWIPE_CHANGE_THRESHOLD) {
+      showPreviousArea();
     }
 
     touchOrigin.current = null;
@@ -77,36 +79,27 @@ export function AreasSection() {
     isHorizontalSwipe.current = false;
   };
 
+  const carouselStyle: CarouselStyle = { "--active-index": activeIndex };
+
   return (
     <section id="areas-de-atuacao" className={styles.section}>
       <div className={styles.content}>
-        <h2 className={styles.sectionTitle}>Áreas de atuação</h2>
+        <h2 className={styles.title}>Áreas de atuação</h2>
 
-        <div className={styles.carouselViewport}>
+        <div className={styles.carouselShell}>
           <button
-            className={styles.navigationButton}
-            onClick={showPreviousArea}
+            className={`${styles.navigationButton} ${styles.previousButton}`}
             type="button"
+            onClick={showPreviousArea}
             aria-label="Exibir área anterior"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className={styles.navigationIcon}
-              aria-hidden="true"
-            >
-              <path
-                d="M15.5 4.5 8 12l7.5 7.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15.5 4.5 8 12l7.5 7.5" />
             </svg>
           </button>
 
           <div
-            className={styles.practiceAreas}
+            className={styles.carouselViewport}
             role="region"
             aria-label="Áreas de atuação"
             aria-roledescription="carrossel no celular"
@@ -114,52 +107,41 @@ export function AreasSection() {
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
           >
-            {practiceAreas.map((area, index) => (
-              <article
-                key={area.title}
-                className={`${styles.practiceArea} ${
-                  index === activeIndex ? styles.activeArea : styles.inactiveArea
-                }`}
-              >
-                <span className={styles.areaIcon}>
-                  <Image
-                    src={area.image.src}
-                    alt={area.image.alt}
-                    width={64}
-                    height={64}
-                  />
-                </span>
-                <h3 className={styles.areaTitle}>{area.title}</h3>
-                <p className={styles.areaDescription}>{area.description}</p>
-              </article>
-            ))}
+            <div className={styles.areasGrid} style={carouselStyle}>
+              {practiceAreas.map((area) => (
+                <article
+                  key={area.title}
+                  className={styles.areaCard}
+                >
+                  <span className={styles.iconFrame}>
+                    <Image
+                      src={area.image.src}
+                      alt=""
+                      width={64}
+                      height={64}
+                    />
+                  </span>
+                  <h3>{area.title}</h3>
+                  <p>{area.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
 
           <button
-            className={styles.navigationButton}
-            onClick={showNextArea}
+            className={`${styles.navigationButton} ${styles.nextButton}`}
             type="button"
+            onClick={showNextArea}
             aria-label="Exibir próxima área"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className={styles.navigationIcon}
-              aria-hidden="true"
-            >
-              <path
-                d="m8.5 4.5 7.5 7.5-7.5 7.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m8.5 4.5 7.5 7.5-7.5 7.5" />
             </svg>
           </button>
         </div>
 
         <div className={styles.carouselStatus}>
-          <p className={styles.counter} aria-live="polite">
+          <p aria-live="polite">
             {activeIndex + 1} de {practiceAreas.length}
             <span className="srOnly">: {practiceAreas[activeIndex].title}</span>
           </p>
@@ -169,9 +151,7 @@ export function AreasSection() {
               <button
                 key={area.title}
                 type="button"
-                className={`${styles.paginationDot} ${
-                  index === activeIndex ? styles.activePaginationDot : ""
-                }`}
+                className={index === activeIndex ? styles.activeDot : ""}
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Exibir ${area.title}`}
                 aria-current={index === activeIndex ? "true" : undefined}

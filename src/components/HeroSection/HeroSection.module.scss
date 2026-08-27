@@ -4,135 +4,167 @@
 .section {
   overflow: hidden;
   border-bottom: 1px solid tokens.$color-border-soft;
-  background:
-    radial-gradient(circle at 18% 30%, rgb(255 255 255 / 95%), transparent 42%),
-    tokens.$color-surface;
+  background: tokens.$color-background;
 }
 
 .content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.9fr);
-  align-items: stretch;
-  width: min(100%, 96rem);
-  min-height: min(49rem, calc(100dvh - 6.75rem));
+  grid-template-columns: 1.13fr 0.87fr;
+  width: min(100%, 86rem);
+  min-height: 31rem;
   margin: 0 auto;
 }
 
-.introduction {
+.copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  max-width: 47rem;
-  padding: 5rem clamp(2rem, 7vw, 7rem);
+  padding: 4.3rem clamp(3.75rem, 7vw, 7.25rem);
+  background:
+    radial-gradient(circle at 30% 45%, rgb(255 255 255 / 78%), transparent 52%),
+    tokens.$color-background;
 }
 
 .title {
+  max-width: 38rem;
   color: tokens.$color-ink;
   font-family: tokens.$font-display;
-  font-size: tokens.$font-size-hero-title;
+  font-size: clamp(3.5rem, 5.4vw, 5.7rem);
   font-weight: 500;
-  line-height: 1.03;
+  line-height: 1.02;
   letter-spacing: -0.045em;
 
   span {
-    color: tokens.$color-accent;
+    color: tokens.$color-gold-dark;
   }
 }
 
 .subtitle {
-  max-width: 26rem;
-  margin-top: 4.25rem;
-  padding-top: 1.75rem;
-  color: tokens.$color-ink;
-  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-  line-height: 1.55;
+  max-width: 24rem;
+  margin-top: 3.6rem;
+  padding-top: 1.65rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.45;
 
   &::before {
     position: absolute;
-    width: 4rem;
-    height: 1px;
-    margin-top: -1.75rem;
-    background: tokens.$color-accent;
-    content: "";
+    margin-top: -1.65rem;
+    @include mixins.gold-rule(3.25rem);
   }
 }
 
 .contactLink {
-  margin-top: 2.75rem;
-  background: tokens.$color-accent;
-  color: tokens.$color-surface;
-  font-size: 0.95rem;
-  transition: background-color 180ms ease, transform 180ms ease;
-  @include mixins.contact-link;
+  margin-top: 2.15rem;
+  background: tokens.$color-gold-dark;
+  color: #fff;
+  font-size: 0.86rem;
+  transition: background 160ms ease, transform 160ms ease;
+  @include mixins.whatsapp-button;
 
   &:hover {
-    background: tokens.$color-accent-dark;
-    transform: translateY(-2px);
+    background: tokens.$color-ink;
+    transform: translateY(-1px);
   }
 }
 
-.portraitWrapper {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+.portraitFrame {
   overflow: hidden;
-  min-height: 42rem;
-  background:
-    linear-gradient(90deg, rgb(250 248 244 / 35%), transparent 24%),
-    #d7d2cd;
+  min-width: 0;
+  background: #d6d1cc;
 }
 
 .portrait {
-  width: min(100%, 36rem);
+  display: block;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: 52% 28%;
 }
 
 @include mixins.respond-to(md) {
   .content {
-    grid-template-columns: 1fr;
-    min-height: auto;
+    position: relative;
+    display: block;
+    min-height: 34.5rem;
   }
 
-  .introduction {
-    min-height: 29rem;
-    padding: 3.5rem 2rem 2rem;
+  .copy {
+    position: relative;
+    z-index: 2;
+    justify-content: flex-start;
+    width: 57%;
+    min-height: 34.5rem;
+    padding: 4.75rem 0 2.6rem 2rem;
+    background: linear-gradient(
+      90deg,
+      tokens.$color-background 0%,
+      tokens.$color-background 78%,
+      rgb(248 244 240 / 78%) 91%,
+      transparent 100%
+    );
   }
 
   .title {
-    max-width: 35rem;
-    font-size: clamp(2.8rem, 12vw, 4.6rem);
+    font-size: clamp(2.8rem, 7.3vw, 4.15rem);
+    letter-spacing: -0.04em;
   }
 
   .subtitle {
-    margin-top: 2.75rem;
+    max-width: 22rem;
+    margin-top: 2.5rem;
+    font-size: clamp(1rem, 2.7vw, 1.2rem);
   }
 
-  .portraitWrapper {
-    min-height: 29rem;
-    background: linear-gradient(to bottom, tokens.$color-surface 0%, #d7d2cd 20%);
+  .contactLink {
+    width: min(100%, 20rem);
+    margin-top: 2rem;
+  }
+
+  .portraitFrame {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 48%;
   }
 
   .portrait {
-    width: min(100%, 29rem);
-    height: 36rem;
-    object-position: center 10%;
+    object-position: 49% 22%;
+    transform: scale(1.48);
+    transform-origin: 50% 20%;
   }
 }
 
 @include mixins.respond-to(sm) {
-  .introduction {
-    padding-right: 1.5rem;
-    padding-left: 1.5rem;
+  .content {
+    min-height: 31.5rem;
+  }
+
+  .copy {
+    width: 61%;
+    min-height: 31.5rem;
+    padding: 3.6rem 0 2rem 1.25rem;
   }
 
   .title {
-    font-size: clamp(2.65rem, 14vw, 4rem);
+    font-size: clamp(2.45rem, 10.9vw, 3.25rem);
+  }
+
+  .subtitle {
+    max-width: 12rem;
+    font-size: 0.95rem;
   }
 
   .contactLink {
-    width: 100%;
+    width: calc(100% - 0.6rem);
+    min-height: 3.1rem;
+    padding-inline: 0.65rem;
+    font-size: 0.74rem;
+  }
+
+  .portraitFrame {
+    width: 47%;
   }
 }

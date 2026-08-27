@@ -1,7 +1,6 @@
-import Image from "next/image";
-
 import InstagramIcon from "@/assets/icons/instagram.svg";
 import LinkedinIcon from "@/assets/icons/linkedin.svg";
+import { Brand } from "@/components/Brand";
 import { siteConfig } from "@/config/site";
 
 import styles from "./Footer.module.scss";
@@ -11,14 +10,9 @@ export function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.content}>
+      <div className={styles.mainContent}>
         <div className={styles.brandColumn}>
-          <Image
-            src="/images/logoComEscritaFooter.svg"
-            alt="Maria Luiza Munhoz, advogada, OAB/SP 508.008"
-            width={321}
-            height={47}
-          />
+          <Brand className={styles.brand} inverted />
           <div className={styles.socialLinks} aria-label="Redes sociais">
             <a
               href={siteConfig.social.instagram}
@@ -47,18 +41,16 @@ export function Footer() {
           <p>Atendimento online em todo o Brasil</p>
         </address>
 
-        <div className={styles.legalInformation}>
-          <p className={styles.disclaimer}>
-            Este site tem caráter exclusivamente informativo e não configura
-            publicidade ou promessa de resultado, conforme o Código de Ética da
-            OAB.
-          </p>
-        </div>
+        <p className={styles.disclaimer}>
+          Este site tem caráter exclusivamente informativo e não configura
+          publicidade ou promessa de resultado, conforme o Código de Ética da
+          OAB.
+        </p>
       </div>
 
       <div className={styles.bottomBar}>
         <p>© {currentYear} Maria Luiza Munhoz — Todos os direitos reservados.</p>
-        <p>Desenvolvido com propósito e ética.</p>
+        <p className={styles.signature}>Desenvolvido com propósito e ética.</p>
       </div>
     </footer>
   );

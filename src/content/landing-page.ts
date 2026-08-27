@@ -24,7 +24,7 @@ export const practiceAreas: PracticeArea[] = [
     },
     title: "Direito de Família",
     description:
-      "Divórcios, guarda, pensão, união estável e regulamentação de visitas.",
+      "Divórcios, guarda, pensão alimentícia e demais questões familiares.",
   },
   {
     image: {
@@ -51,16 +51,16 @@ export const practiceAreas: PracticeArea[] = [
     },
     title: "Direito Digital e LGPD",
     description:
-      "Proteção de dados e consultoria sobre privacidade digital.",
+      "Proteção de dados e consultoria sobre privacidade digital e conformidade.",
   },
   {
     image: {
       src: "/images/outrasAreas.svg",
       alt: "Representação de outras áreas do Direito",
     },
-    title: "Outras Áreas",
+    title: "Outras demandas",
     description:
-      "Atuação em outras áreas do Direito. Consulte para avaliar seu caso.",
+      "Atendimento jurídico em diversas áreas, com soluções personalizadas para cada caso.",
   },
 ];
 
@@ -69,5 +69,11 @@ export const aboutParagraphs = [
   "Inscrita na OAB/SP sob o nº 508.008, atua em todo o Brasil com responsabilidade e comprometimento na condução de demandas jurídicas diversas, oferecendo soluções objetivas, seguras e alinhadas à ética profissional.",
 ];
 
+export const aboutMobileText =
+  "Advogada inscrita na OAB/SP 508.008, com formação em Direito e especializações em Direito Digital e LGPD e Processo Civil. Atuação comprometida, ética e alinhada às necessidades de cada cliente.";
+
 export const contactText =
   "Converse diretamente com a advogada para apresentar sua situação e entender os próximos passos.";
+
+export const contactMobileText =
+  "Tire dúvidas, agende um horário e receba orientação com segurança.";

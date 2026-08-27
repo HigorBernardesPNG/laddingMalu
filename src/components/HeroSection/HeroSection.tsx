@@ -9,7 +9,7 @@ export function HeroSection() {
   return (
     <section id="inicio" className={styles.section}>
       <div className={styles.content}>
-        <div className={styles.introduction}>
+        <div className={styles.copy}>
           <h1 className={styles.title}>
             Clareza jurídica para <span>decisões</span> importantes.
           </h1>
@@ -26,7 +26,7 @@ export function HeroSection() {
           </ContactLink>
         </div>
 
-        <div className={styles.portraitWrapper}>
+        <div className={styles.portraitFrame}>
           <Image
             className={styles.portrait}
             src="/images/fotoDaProfissional.svg"

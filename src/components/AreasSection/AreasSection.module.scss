@@ -2,99 +2,81 @@
 @use "../../styles/variables" as tokens;
 
 .section {
-  border-bottom: 1px solid tokens.$color-border;
+  padding: 2.5rem 0 2.8rem;
+  border-bottom: 1px solid tokens.$color-gold-dark;
   background: tokens.$color-surface;
-  text-align: center;
-  @include mixins.section-padding;
 }
 
 .content {
-  width: min(100%, tokens.$content-width);
-  margin: 0 auto;
+  @include mixins.page-container;
 }
 
-.sectionTitle {
-  position: relative;
-  margin-bottom: 4.5rem;
-  color: tokens.$color-ink;
-  font-family: tokens.$font-display;
-  font-size: clamp(2.5rem, 4vw, 4rem);
-  font-weight: 500;
-  line-height: 1.1;
+.title {
+  margin-bottom: 2.25rem;
+  text-align: center;
+  @include mixins.section-title;
 
   &::after {
-    display: block;
-    width: 3.5rem;
-    height: 1px;
-    margin: 1.5rem auto 0;
-    background: tokens.$color-accent;
-    content: "";
+    margin: 1.25rem auto 0;
+    @include mixins.gold-rule(3.25rem);
   }
 }
 
-.carouselViewport {
-  display: grid;
-  grid-template-columns: 1fr;
+.carouselShell {
+  position: relative;
 }
 
-.practiceAreas {
+.carouselViewport {
+  overflow: hidden;
+}
+
+.areasGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid tokens.$color-border-soft;
   border-left: 1px solid tokens.$color-border-soft;
 }
 
-.practiceArea {
+.areaCard {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 20rem;
-  padding: 2.5rem 2rem;
-  gap: 1.4rem;
+  min-height: 13.1rem;
+  padding: 2rem 1.65rem;
+  gap: 1.05rem;
   border-right: 1px solid tokens.$color-border-soft;
   border-bottom: 1px solid tokens.$color-border-soft;
-  background: rgb(255 255 255 / 25%);
-  transition: background-color 180ms ease;
+  text-align: center;
 
-  &:hover {
-    background: #fffdf9;
+  h3 {
+    color: tokens.$color-ink;
+    font-family: tokens.$font-display;
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    font-weight: 500;
+  }
+
+  p {
+    max-width: 16.5rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
   }
 }
 
-.areaIcon {
+.iconFrame {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 3.4rem;
+  height: 3.4rem;
 
   img {
-    width: 3.25rem;
-    height: 3.25rem;
+    width: 3rem;
+    height: 3rem;
     object-fit: contain;
-    opacity: 0.75;
-    filter: sepia(65%) saturate(75%) hue-rotate(350deg) brightness(85%);
+    opacity: 0.68;
+    filter: sepia(72%) saturate(115%) hue-rotate(345deg) brightness(78%);
   }
-}
-
-.areaTitle {
-  color: tokens.$color-ink;
-  font-family: tokens.$font-display;
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
-  font-weight: 500;
-}
-
-.areaDescription {
-  max-width: 18rem;
-  color: tokens.$color-ink;
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.inactiveArea,
-.activeArea {
-  display: flex;
 }
 
 .navigationButton,
@@ -104,147 +86,181 @@
 
 @include mixins.respond-to(md) {
   .section {
-    padding: 4.5rem 0 5rem;
+    padding: 3.4rem 0 4rem;
     border-bottom: 0;
     background:
-      radial-gradient(circle at center, #fffdfa 0%, tokens.$color-surface 72%);
+      radial-gradient(circle at 50% 42%, #fffdfa 0%, tokens.$color-background 72%);
   }
 
   .content {
-    overflow: hidden;
+    width: 100%;
   }
 
-  .sectionTitle {
-    margin-bottom: 3rem;
-    padding: 0 1.5rem;
-    font-size: clamp(2.2rem, 10vw, 3.2rem);
+  .title {
+    margin-bottom: 2.25rem;
+    font-size: clamp(2.2rem, 6.5vw, 3.15rem);
   }
 
   .carouselViewport {
-    grid-template-columns: 3.75rem minmax(0, 1fr) 3.75rem;
-    align-items: center;
-    width: min(100%, 39rem);
-    margin: 0 auto;
-  }
-
-  .practiceAreas {
-    display: block;
-    min-width: 0;
-    border: 0;
+    width: 100%;
+    padding: 0 0 0.75rem;
     touch-action: pan-y;
   }
 
-  .practiceArea {
-    min-height: 24rem;
-    margin: 0.75rem 0;
-    padding: 2.75rem 1.75rem;
-    gap: 1.7rem;
-    border: 1px solid rgb(180 139 85 / 18%);
-    border-radius: 1rem;
-    background: rgb(255 255 255 / 62%);
-    box-shadow: tokens.$shadow-soft;
-  }
-
-  .inactiveArea {
-    display: none;
-  }
-
-  .activeArea {
+  .areasGrid {
     display: flex;
+    width: max-content;
+    padding-left: calc(50vw - 14rem);
+    gap: 1.25rem;
+    border: 0;
+    transform: translateX(calc(var(--active-index) * -29.25rem));
+    transition: transform 260ms ease;
+    will-change: transform;
   }
 
-  .areaIcon {
-    width: 6.5rem;
-    height: 6.5rem;
+  .areaCard {
+    flex: 0 0 28rem;
+    min-height: 24rem;
+    padding: 2.3rem 1.5rem;
+    gap: 1.45rem;
+    border: 1px solid rgb(170 125 76 / 13%);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 68%);
+    box-shadow: 0 0.6rem 1.7rem rgb(65 51 38 / 11%);
+
+    h3 {
+      font-size: 1.75rem;
+
+      &::after {
+        margin: 1rem auto 0;
+        @include mixins.gold-rule(2.7rem);
+      }
+    }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+  }
+
+  .iconFrame {
+    width: 6.3rem;
+    height: 6.3rem;
     border-radius: 50%;
-    background: tokens.$color-surface-muted;
+    background: tokens.$color-surface-soft;
 
     img {
-      width: 3.25rem;
-      height: 3.25rem;
+      width: 3.35rem;
+      height: 3.35rem;
+      filter: none;
+      opacity: 0.72;
     }
-  }
-
-  .areaTitle {
-    font-size: 1.9rem;
-
-    &::after {
-      display: block;
-      width: 2.75rem;
-      height: 1px;
-      margin: 1rem auto 0;
-      background: tokens.$color-accent;
-      content: "";
-    }
-  }
-
-  .areaDescription {
-    font-size: 1rem;
   }
 
   .navigationButton {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 3rem;
-    height: 3rem;
+    width: 3.25rem;
+    height: 3.25rem;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: #e8e1d8;
+    background: #e8dfd5;
     color: tokens.$color-ink;
     cursor: pointer;
+    transform: translateY(-50%);
+
+    svg {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+
+    path {
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
   }
 
-  .navigationIcon {
-    width: 1.3rem;
-    height: 1.3rem;
+  .previousButton {
+    left: 1.35rem;
+  }
+
+  .nextButton {
+    right: 5.25rem;
   }
 
   .carouselStatus {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 1rem;
+    margin-top: 0.45rem;
     gap: 1rem;
-  }
-
-  .counter {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 
   .pagination {
     display: flex;
     gap: 1rem;
-  }
 
-  .paginationDot {
-    width: 0.7rem;
-    height: 0.7rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: #e5dfd6;
-    cursor: pointer;
-  }
+    button {
+      width: 0.68rem;
+      height: 0.68rem;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #e3ddd5;
+      cursor: pointer;
+    }
 
-  .activePaginationDot {
-    background: tokens.$color-accent;
+    .activeDot {
+      background: tokens.$color-gold;
+    }
   }
 }
 
 @include mixins.respond-to(sm) {
-  .carouselViewport {
-    grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+  .areasGrid {
+    padding-left: calc(50vw - 7.25rem);
+    gap: 0.9rem;
+    transform: translateX(calc(var(--active-index) * -15.4rem));
+  }
+
+  .areaCard {
+    flex-basis: 14.5rem;
+    min-height: 20.5rem;
+    padding: 1.75rem 1.15rem;
+
+    h3 {
+      font-size: 1.55rem;
+    }
+
+    p {
+      font-size: 0.88rem;
+    }
+  }
+
+  .iconFrame {
+    width: 5.2rem;
+    height: 5.2rem;
   }
 
   .navigationButton {
-    width: 2.65rem;
-    height: 2.65rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
-  .practiceArea {
-    min-height: 23rem;
-    padding: 2rem 1.25rem;
+  .previousButton {
+    left: 1rem;
+  }
+
+  .nextButton {
+    right: 2.15rem;
   }
 }

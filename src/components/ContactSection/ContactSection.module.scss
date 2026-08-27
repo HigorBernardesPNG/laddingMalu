@@ -2,123 +2,222 @@
 @use "../../styles/variables" as tokens;
 
 .section {
+  padding: 1.8rem 0;
   background:
-    radial-gradient(circle at 88% 20%, rgb(255 255 255 / 45%), transparent 36%),
-    linear-gradient(100deg, #ead0ae 0%, #e3c49d 50%, #efdabb 100%);
-  @include mixins.section-padding;
+    radial-gradient(circle at 88% 25%, rgb(255 255 255 / 38%), transparent 34%),
+    linear-gradient(100deg, #edd5b8 0%, #e3c39d 52%, #eed7bb 100%);
 }
 
-.content {
+.card {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) 1px minmax(23rem, 0.9fr);
+  grid-template-columns: minmax(0, 1.2fr) 1px minmax(22rem, 0.85fr);
   align-items: center;
-  width: min(100%, tokens.$content-width);
-  margin: 0 auto;
-  gap: clamp(2.5rem, 6vw, 6rem);
+  gap: clamp(2.75rem, 5vw, 5rem);
+  @include mixins.page-container;
 
-  &::before {
+  &::after {
     grid-column: 2;
     grid-row: 1;
     width: 1px;
-    height: 100%;
-    min-height: 11rem;
-    background: rgb(32 32 32 / 32%);
+    height: 8.5rem;
+    background: rgb(34 34 34 / 38%);
     content: "";
   }
 }
 
-.contactPrompt {
+.copy {
   grid-column: 1;
   grid-row: 1;
 
   h2 {
-    max-width: 43rem;
+    max-width: 42rem;
     font-family: tokens.$font-display;
-    font-size: clamp(2.7rem, 4.5vw, 4.7rem);
+    font-size: clamp(2.3rem, 4vw, 4rem);
+    font-style: normal;
     font-weight: 500;
     line-height: 1.08;
     letter-spacing: -0.035em;
 
-    span {
-      color: tokens.$color-accent-dark;
+    em {
+      color: tokens.$color-gold-dark;
+      font-style: normal;
     }
 
     &::after {
-      display: block;
-      width: 4rem;
-      height: 1px;
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
+      @include mixins.gold-rule(3.25rem);
       background: tokens.$color-ink;
-      content: "";
     }
   }
 
   p {
-    max-width: 37rem;
-    margin-top: 1.5rem;
-    font-size: 1rem;
-    line-height: 1.65;
+    max-width: 34rem;
+    margin-top: 1.15rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
   }
 }
 
-.contactAction {
+.action {
   grid-column: 3;
   grid-row: 1;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 1.6rem;
+  gap: 1.25rem;
 }
 
 .contactLink {
   width: 100%;
-  min-height: 4.5rem;
-  background: tokens.$color-background-dark;
+  min-height: 4.15rem;
+  background: tokens.$color-ink;
   color: #fff;
-  font-size: 0.95rem;
-  box-shadow: 0 0.75rem 2rem rgb(31 31 31 / 18%);
-  transition: background-color 180ms ease, transform 180ms ease;
-  @include mixins.contact-link;
+  font-size: 0.82rem;
+  box-shadow: 0 0.7rem 1.7rem rgb(34 34 34 / 16%);
+  transition: background 160ms ease, transform 160ms ease;
+  @include mixins.whatsapp-button;
 
   &:hover {
     background: #080808;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
 }
 
 .serviceArea {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  font-size: 0.9rem;
+  gap: 0.7rem;
+  font-size: 0.82rem;
 
   span {
-    font-size: 1.8rem;
+    font-size: 1.7rem;
   }
 }
 
-@include mixins.respond-to(md) {
-  .content {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+.mobileIcon,
+.mobileTitle,
+.mobileButtonText,
+.mobileDescription {
+  display: none;
+}
 
-    &::before {
+@include mixins.respond-to(md) {
+  .section {
+    padding: 1.9rem 1.4rem;
+    background: tokens.$color-surface;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 1px minmax(12rem, 0.78fr);
+    width: 100%;
+    min-height: 8.8rem;
+    padding: 1.4rem 1.55rem;
+    gap: 1.4rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(100deg, #a48a6b, #8f775b);
+    color: #fff;
+
+    &::after {
+      grid-column: 3;
+      height: 5.8rem;
+      background: rgb(255 255 255 / 38%);
+    }
+  }
+
+  .mobileIcon {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .copy {
+    grid-column: 2;
+    grid-row: 1;
+
+    h2 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      letter-spacing: -0.02em;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    p {
+      margin-top: 0.55rem;
+      font-size: 0.75rem;
+      line-height: 1.45;
+    }
+  }
+
+  .action {
+    grid-column: 4;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .contactLink {
+    min-height: 3.15rem;
+    border: 1px solid rgb(255 255 255 / 72%);
+    background: transparent;
+    box-shadow: none;
+    font-size: 0.75rem;
+
+    &:hover {
+      background: rgb(255 255 255 / 12%);
+    }
+  }
+
+  .desktopTitle,
+  .desktopButtonText,
+  .desktopDescription,
+  .serviceArea {
+    display: none;
+  }
+
+  .mobileTitle,
+  .mobileButtonText,
+  .mobileDescription {
+    display: inline;
+  }
+}
+
+@include mixins.respond-to(sm) {
+  .section {
+    padding: 1.4rem 0.85rem;
+  }
+
+  .card {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    padding: 1.15rem;
+    gap: 0.8rem 1rem;
+
+    &::after {
       display: none;
     }
   }
 
-  .contactPrompt,
-  .contactAction {
-    grid-column: 1;
-    grid-row: auto;
+  .mobileIcon {
+    width: 3.25rem;
+    height: 3.25rem;
   }
 
-  .contactPrompt h2 {
-    font-size: clamp(2.5rem, 9vw, 4rem);
+  .copy h2 {
+    font-size: 1.3rem;
   }
 
-  .contactAction {
-    padding-top: 2.5rem;
-    border-top: 1px solid rgb(32 32 32 / 28%);
+  .copy p {
+    font-size: 0.68rem;
+  }
+
+  .action {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .contactLink {
+    width: 100%;
   }
 }

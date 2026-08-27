@@ -1,39 +1,21 @@
-$color-accent: #b48b55;
-$color-accent-dark: #8f693b;
-$color-accent-soft: #e8d1b3;
-$color-ink: #202020;
-$color-surface-muted: #f2eee8;
-$color-surface: #faf8f4;
-$color-text-muted: #625e59;
-$color-background-dark: #1f1f1f;
-$color-border: #b48b55;
-$color-border-soft: #d9c4aa;
+$color-background: #f8f4f0;
+$color-surface: #fdfaf7;
+$color-surface-soft: #eee5dd;
+$color-ink: #222222;
+$color-text: #292726;
+$color-text-muted: #6c6762;
+$color-gold: #c19a68;
+$color-gold-dark: #aa7d4c;
+$color-gold-light: #e8d2b8;
+$color-border-soft: #ddc5aa;
+$color-footer: #222222;
 
 $font-display: "Playfair Display", Georgia, "Times New Roman", serif;
 $font-body: "Inter", Arial, sans-serif;
-$font-supporting: "Inter", Arial, sans-serif;
 
-$font-size-body-large: clamp(1.25rem, 1.5vw, 1.75rem);
-$font-size-body: clamp(0.875rem, 1vw, 1rem);
-$font-size-hero-title: clamp(3.1rem, 5.2vw, 6rem);
-$font-size-hero-subtitle: clamp(1.2rem, 1.5vw, 1.25rem);
-$font-size-section-title: clamp(1.25rem, 2vw, 1.75rem);
+$content-width: 74rem;
 
-$space-xs: 0.25rem;
-$space-sm: 0.5rem;
-$space-md: 1rem;
-$space-lg: 2rem;
-$space-xl: 4rem;
-
-$radius-sm: 0.5rem;
-$radius-md: 1rem;
-$radius-lg: 2rem;
-
-$content-width: 82rem;
-$shadow-soft: 0 1rem 3rem rgb(58 45 31 / 8%);
-$shadow-medium: 0 1rem 2.5rem rgb(37 30 22 / 16%);
-
-$breakpoint-sm: 576px;
-$breakpoint-md: 768px;
-$breakpoint-lg: 992px;
-$breakpoint-xl: 1200px;
+$breakpoint-sm: 480px;
+$breakpoint-md: 800px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;

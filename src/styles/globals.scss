@@ -7,9 +7,9 @@
 @import "@fontsource/playfair-display/600.css";
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
@@ -17,27 +17,12 @@ html {
 }
 
 body {
-  max-width: 100vw;
   overflow-x: hidden;
-  background-color: tokens.$color-surface;
-  color: tokens.$color-ink;
+  background: tokens.$color-background;
+  color: tokens.$color-text;
   font-family: tokens.$font-body;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-section {
-  scroll-margin-top: 2rem;
-}
-
-::selection {
-  background: tokens.$color-accent;
-  color: tokens.$color-surface;
-}
-
-:focus-visible {
-  outline: 2px solid tokens.$color-accent-dark;
-  outline-offset: 3px;
 }
 
 a {
@@ -46,15 +31,29 @@ a {
 }
 
 button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button,
 input,
 textarea,
 select {
   font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+section {
+  scroll-margin-top: 1.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid tokens.$color-gold-dark;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: tokens.$color-gold-dark;
+  color: #fff;
 }
 
 .srOnly {
@@ -67,4 +66,17 @@ select {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

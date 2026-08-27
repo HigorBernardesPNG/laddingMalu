@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { aboutParagraphs } from "@/content/landing-page";
+import { aboutMobileText, aboutParagraphs } from "@/content/landing-page";
 
 import styles from "./AboutSection.module.scss";
 
@@ -19,15 +19,16 @@ export function AboutSection() {
         </div>
 
         <div className={styles.biography}>
-          <h2 className={styles.title}>
+          <h2>
             Sobre <span>Maria Luiza</span>
           </h2>
 
-          <div className={styles.description}>
+          <div className={styles.desktopDescription}>
             {aboutParagraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          <p className={styles.mobileDescription}>{aboutMobileText}</p>
         </div>
       </div>
     </section>
