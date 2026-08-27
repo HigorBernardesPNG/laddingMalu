@@ -1,21 +1,31 @@
-$color-background: #f8f4f0;
-$color-surface: #fdfaf7;
-$color-surface-soft: #eee5dd;
-$color-ink: #222222;
-$color-text: #292726;
-$color-text-muted: #6c6762;
-$color-gold: #c19a68;
-$color-gold-dark: #aa7d4c;
-$color-gold-light: #e8d2b8;
-$color-border-soft: #ddc5aa;
-$color-footer: #222222;
+// _variables.scss
 
-$font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-$font-body: "Inter", Arial, sans-serif;
+// Colors
+$primary-color: #E4D12C;
+$dark-color: #1A1A1A;
+$light-gray: #E1DED9;
+$light-color: #F9F9F9;
+$paragraph-color: #BEBEBE;
+$background-one: #303130;
+$border-color: #000000;
 
-$content-width: 74rem;
+// Fonts
+$font-base: 'Sora', sans-serif;
+$font-explanatory: 'inter', sans-serif;
+$size-base: clamp(1.25rem, 1.5vw, 1.75rem);                  // 20px ~ 28px
+$size-text-block: clamp(0.875rem, 1vw, 1rem);                // 14px ~ 16px
+$size-titule-heroSection: clamp(1.8rem, 3vw, 2.5rem);          // 32px ~ 40px
+$size-subtitule-heroSection: clamp(1.2rem, 1.5vw, 1.25rem);    // 16px ~ 20px
+$size-titule-areasSection: clamp(1.25rem, 2vw, 1.75rem);     // 28px ~ 30px
 
-$breakpoint-sm: 480px;
-$breakpoint-md: 800px;
-$breakpoint-lg: 1024px;
-$breakpoint-xl: 1280px;
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 32px;
+$spacing-xl: 64px;
+
+// Border
+$border-radius8: 8px;
+$border-radius16: 16px;
+$border-radius32: 32px;

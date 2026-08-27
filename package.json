@@ -1,19 +1,15 @@
 {
-  "name": "landing-page-maria-luiza-munhoz",
+  "name": "ladding-malu-munhoz",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint"
+    "lint": "next lint"
   },
   "dependencies": {
-    "@fontsource/inter": "5.2.6",
-    "@fontsource/playfair-display": "5.2.6",
-    "next": "15.5.24",
+    "next": "^15.3.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
@@ -25,7 +21,7 @@
     "@types/react-dom": "^19",
     "@types/webpack": "^5.28.5",
     "eslint": "^9",
-    "eslint-config-next": "15.5.24",
+    "eslint-config-next": "15.3.3",
     "sass": "^1.89.2",
     "typescript": "^5"
   }

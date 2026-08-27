@@ -1,129 +1,77 @@
-@use "../../styles/mixins" as mixins;
-@use "../../styles/variables" as tokens;
+@import '../../styles/mixins';
+@import '../../styles/variables';
 
-.footer {
-  background: tokens.$color-footer;
-  color: #f4efe9;
+.hero {
+  @include grid-desktop;
+  // display: flex;
+  // align-items: center;
+  // justify-content: center;
+  background-color: $dark-color;
+  text-align: center;
+  color: $light-color;
+
+  @include respond-to(md) {
+
+    padding: 3.5rem 1.5rem;
+
+  }
 }
 
-.mainContent {
-  display: grid;
-  grid-template-columns: 0.9fr 0.9fr 1fr;
-  align-items: center;
-  min-height: 6.5rem;
-  gap: clamp(2rem, 5vw, 5rem);
-  @include mixins.page-container;
-}
+.containerHero {
 
-.brandColumn {
   display: flex;
+  justify-content: center;
+  align-items: center;
   flex-direction: column;
-  align-items: flex-start;
   gap: 1rem;
+
+  .direitoReservado {
+
+    font-size: $size-base;
+
+    p {
+
+    font-weight: bold;
+
+    }
+
+  }
+
+  .caraterInformativo {
+
+    font-size: $size-text-block;
+
+    @include respond-to(md) {
+
+    padding: 0 1rem;
+
+    }
+
+  }
+
 }
 
-.brand {
-  --brand-mark-width: 3.4rem;
-  --brand-name-size: 0.75rem;
-  --brand-detail-size: 0.56rem;
+.containerParagrafoImagem {
+
+  display: flex ;
+  gap: 1rem;
+
+  @include respond-to(md) {
+
+    flex-direction: column;
+    align-items: center;
+
+  }
+
 }
 
-.socialLinks {
-  display: flex;
-  gap: 0.85rem;
+.containerParagrafoImagem p {
 
-  a {
-    display: flex;
-    width: 1.5rem;
-    height: 1.5rem;
-    color: tokens.$color-gold-light;
-  }
+  width: 24rem;
+  font-weight: lighter !important;
 
-  svg {
-    width: 1rem;
-    height: 1rem;
-  }
 }
 
-.contactDetails {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  font-style: normal;
-  font-size: 0.72rem;
-
-  a:hover {
-    color: tokens.$color-gold-light;
-  }
-}
-
-.disclaimer {
-  max-width: 23rem;
-  color: #d2ccc6;
-  font-size: 0.68rem;
-  line-height: 1.55;
-}
-
-.bottomBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 3rem;
-  border-top: 1px solid rgb(255 255 255 / 20%);
-  color: #aaa49e;
-  font-size: 0.64rem;
-  @include mixins.page-container;
-}
-
-@include mixins.respond-to(md) {
-  .footer {
-    background: tokens.$color-surface;
-    color: tokens.$color-ink;
-  }
-
-  .mainContent {
-    display: block;
-    min-height: auto;
-    padding: 1.8rem 0 1.45rem;
-  }
-
-  .brandColumn {
-    align-items: flex-start;
-  }
-
-  .brand {
-    --brand-color: #{tokens.$color-ink};
-    --brand-mark-color: #{tokens.$color-gold};
-    --brand-mark-width: clamp(3.3rem, 9vw, 4.5rem);
-    --brand-name-size: clamp(0.82rem, 2.3vw, 1.15rem);
-    --brand-detail-size: clamp(0.6rem, 1.7vw, 0.85rem);
-  }
-
-  .socialLinks,
-  .contactDetails,
-  .disclaimer {
-    display: none;
-  }
-
-  .bottomBar {
-    justify-content: center;
-    width: calc(100% - 2.25rem);
-    min-height: 3.75rem;
-    border-top-color: rgb(34 34 34 / 28%);
-    color: tokens.$color-ink;
-    font-size: 0.67rem;
-    text-align: center;
-  }
-
-  .signature {
-    display: none;
-  }
-}
-
-@include mixins.respond-to(sm) {
-  .brand {
-    --brand-mark-width: 2.9rem;
-    --brand-name-size: 0.72rem;
-    --brand-detail-size: 0.53rem;
-  }
-}
+// .container {
+//   @include flex-direction;
+// }

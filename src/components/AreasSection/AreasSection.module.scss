@@ -1,266 +1,151 @@
-@use "../../styles/mixins" as mixins;
-@use "../../styles/variables" as tokens;
+@import '../../styles/mixins';
+@import '../../styles/variables';
 
-.section {
-  padding: 2.5rem 0 2.8rem;
-  border-bottom: 1px solid tokens.$color-gold-dark;
-  background: tokens.$color-surface;
-}
-
-.content {
-  @include mixins.page-container;
-}
-
-.title {
-  margin-bottom: 2.25rem;
+.hero {
+  @include grid-desktop;
+  display: flex;
+  background-color: $light-gray;
+  min-height: 100dvh;
   text-align: center;
-  @include mixins.section-title;
 
-  &::after {
-    margin: 1.25rem auto 0;
-    @include mixins.gold-rule(3.25rem);
+  @include respond-to(md) {
+
+    padding: 3.5rem 2.5rem;
+
   }
 }
 
-.carouselShell {
-  position: relative;
+.container {
+  @include flex-direction;
+  gap: 2rem;
+  margin: 0 auto;
 }
 
-.carouselViewport {
-  overflow: hidden;
+.titleSection {
+  color: $dark-color;
+  font-size: $size-titule-areasSection;
+  border-bottom: 2px solid $dark-color;
+  display: inline-block;
+  margin-bottom: 4px;
 }
 
-.areasGrid {
+/* ====== CARDS ====== */
+/* Base (MOBILE-FIRST): 1 coluna, mas só o ativo aparece */
+.cardsWrap {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid tokens.$color-border-soft;
-  border-left: 1px solid tokens.$color-border-soft;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  touch-action: pan-y; /* permite rolagem vertical; bloqueamos horizontal via preventDefault quando swiping */
 }
 
-.areaCard {
-  display: flex;
+/* Card base (mantidos) */
+.containerAreas {
+  @include flex-center;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 13.1rem;
-  padding: 2rem 1.65rem;
-  gap: 1.05rem;
-  border-right: 1px solid tokens.$color-border-soft;
-  border-bottom: 1px solid tokens.$color-border-soft;
-  text-align: center;
+  width: 100%;
+  box-shadow: 0px 0px 8px 1px $dark-color;
+  background-color: $light-color;
+  padding: 32px 32px;
+  border-radius: 2px;
+  gap: 2rem;
+  min-height: 360px; /* evita pulo no mobile */
+  will-change: transform; /* micro-otimização caso queira animar translateX depois */
 
-  h3 {
-    color: tokens.$color-ink;
-    font-family: tokens.$font-display;
-    font-size: clamp(1.35rem, 2vw, 1.7rem);
-    font-weight: 500;
-  }
-
-  p {
-    max-width: 16.5rem;
-    font-size: 0.82rem;
-    line-height: 1.6;
-  }
+  p { font-size: $size-subtitule-heroSection; }
 }
 
-.iconFrame {
+/* Lógica do “carrossel” (apenas no mobile por padrão) */
+.isInactive { display: none; }
+.isActive { display: flex; }
+
+/* ====== CONTROLES (apenas no mobile) ====== */
+.controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.4rem;
-  height: 3.4rem;
-
-  img {
-    width: 3rem;
-    height: 3rem;
-    object-fit: contain;
-    opacity: 0.68;
-    filter: sepia(72%) saturate(115%) hue-rotate(345deg) brightness(78%);
-  }
+  gap: .75rem;
+  margin-top: .5rem;
 }
 
-.navigationButton,
-.carouselStatus {
-  display: none;
+.navBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.2);
+  background: $light-color;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform .15s ease, background-color .2s ease, border-color .2s ease;
+
+  &:hover { transform: translateY(-1px); }
+  &:active { transform: translateY(0); }
+  &:hover { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.3); }
 }
 
-@include mixins.respond-to(md) {
-  .section {
-    padding: 3.4rem 0 4rem;
-    border-bottom: 0;
-    background:
-      radial-gradient(circle at 50% 42%, #fffdfa 0%, tokens.$color-background 72%);
-  }
+.navBtnLeft {}
+.navBtnRight {}
 
-  .content {
-    width: 100%;
-  }
-
-  .title {
-    margin-bottom: 2.25rem;
-    font-size: clamp(2.2rem, 6.5vw, 3.15rem);
-  }
-
-  .carouselViewport {
-    width: 100%;
-    padding: 0 0 0.75rem;
-    touch-action: pan-y;
-  }
-
-  .areasGrid {
-    display: flex;
-    width: max-content;
-    padding-left: calc(50vw - 14rem);
-    gap: 1.25rem;
-    border: 0;
-    transform: translateX(calc(var(--active-index) * -29.25rem));
-    transition: transform 260ms ease;
-    will-change: transform;
-  }
-
-  .areaCard {
-    flex: 0 0 28rem;
-    min-height: 24rem;
-    padding: 2.3rem 1.5rem;
-    gap: 1.45rem;
-    border: 1px solid rgb(170 125 76 / 13%);
-    border-radius: 1rem;
-    background: rgb(255 255 255 / 68%);
-    box-shadow: 0 0.6rem 1.7rem rgb(65 51 38 / 11%);
-
-    h3 {
-      font-size: 1.75rem;
-
-      &::after {
-        margin: 1rem auto 0;
-        @include mixins.gold-rule(2.7rem);
-      }
-    }
-
-    p {
-      font-size: 0.98rem;
-      line-height: 1.5;
-    }
-  }
-
-  .iconFrame {
-    width: 6.3rem;
-    height: 6.3rem;
-    border-radius: 50%;
-    background: tokens.$color-surface-soft;
-
-    img {
-      width: 3.35rem;
-      height: 3.35rem;
-      filter: none;
-      opacity: 0.72;
-    }
-  }
-
-  .navigationButton {
-    position: absolute;
-    z-index: 3;
-    top: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: #e8dfd5;
-    color: tokens.$color-ink;
-    cursor: pointer;
-    transform: translateY(-50%);
-
-    svg {
-      width: 1.4rem;
-      height: 1.4rem;
-    }
-
-    path {
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 1.7;
-    }
-  }
-
-  .previousButton {
-    left: 1.35rem;
-  }
-
-  .nextButton {
-    right: 5.25rem;
-  }
-
-  .carouselStatus {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 0.45rem;
-    gap: 1rem;
-    font-size: 0.92rem;
-  }
-
-  .pagination {
-    display: flex;
-    gap: 1rem;
-
-    button {
-      width: 0.68rem;
-      height: 0.68rem;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: #e3ddd5;
-      cursor: pointer;
-    }
-
-    .activeDot {
-      background: tokens.$color-gold;
-    }
-  }
+.navIcon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  color: $dark-color;
 }
 
-@include mixins.respond-to(sm) {
-  .areasGrid {
-    padding-left: calc(50vw - 7.25rem);
-    gap: 0.9rem;
-    transform: translateX(calc(var(--active-index) * -15.4rem));
+/* Dots */
+.dots {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.25);
+  border: none;
+  cursor: pointer;
+}
+
+.dotActive { background: $dark-color; }
+
+/* ====== DESKTOP (>= 768px): SEM carrossel ====== */
+@media (min-width: 768px) {
+  .cardsWrap {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
   }
 
-  .areaCard {
-    flex-basis: 14.5rem;
-    min-height: 20.5rem;
-    padding: 1.75rem 1.15rem;
+  .isInactive, .isActive { display: block; } /* todos visíveis */
+  .controls { display: none; }               /* esconde setas e dots */
+}
 
-    h3 {
-      font-size: 1.55rem;
-    }
+/* ====== Tipografia + CTA (mantidos) ====== */
+.title { @include titule-base; }
 
-    p {
-      font-size: 0.88rem;
-    }
+.paragraph {
+  color: $background-one;
+  font-size: $size-text-block;
+  font-weight: 400;
+}
+
+.ctaButton {
+  @include button-base;
+  width: auto;
+  font-size: .9rem;
+  color: $dark-color;
+  background: none;
+  transition: background-color 0.8s ease, color 0.8s ease;
+
+  &:hover {
+    background-color: $dark-color;
+    color: $primary-color;
   }
 
-  .iconFrame {
-    width: 5.2rem;
-    height: 5.2rem;
-  }
-
-  .navigationButton {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .previousButton {
-    left: 1rem;
-  }
-
-  .nextButton {
-    right: 2.15rem;
-  }
+  .iconButton { width: 1.5rem; }
 }

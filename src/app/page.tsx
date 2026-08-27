@@ -1,49 +1,60 @@
-import AreasSection from "@/components/AreasSection";
-import AboutSection from "@/components/AboutSection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
-import { siteConfig } from "@/config/site";
+import HeroSection from '@/components/HeroSection';
+import AreasSection from '@/components/AreasSection'
+import SobreSection from '@/components/SobreSection';
+import ContatoSection from '@/components/ContatoSection';
+import Footer from '@/components/Footer';
+import Script from 'next/script';
 
 export default function Page() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LegalService",
-    name: `${siteConfig.name} - Advocacia`,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/images/banner.jpg`,
-    telephone: siteConfig.phone.international,
-    email: siteConfig.email,
-    address: {
+    "name": "Maria Luiza Munhoz - Advocacia",
+    "url": "https://mlmunhoz.adv.br",
+    "logo": "https://mlmunhoz.adv.br/banner.jpg",
+    "telephone": "+55-67-981182850",
+    "email": "marialuizamunhoz@hotmail.com",
+    "address": {
       "@type": "PostalAddress",
-      addressLocality: siteConfig.location.city,
-      addressRegion: siteConfig.location.state,
-      addressCountry: siteConfig.location.country,
+      "addressLocality": "Aparecida do Taboado",
+      "addressRegion": "MS",
+      "addressCountry": "BR"
     },
-    sameAs: [siteConfig.social.instagram, siteConfig.social.linkedin],
-    areaServed: "Brasil",
-    description:
-      "Atendimento jurídico em direito civil, família e consultoria preventiva.",
+    "sameAs": [
+      "https://www.instagram.com/marialumunhoz/?igsh=a3ZjZDhzZ3ZhZHht#",
+      "https://www.linkedin.com/in/marialumunhoz?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+    ],
+    "areaServed": "Brasil",
+    "description": "Atendimento jurídico em direito civil, família e consultoria preventiva."
   };
 
   return (
     <>
-      <script
+      <Script
+        id="ld-legal-service"
         type="application/ld+json"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      <Header />
-
-      <main>
-        <HeroSection />
+      {<main>
+        <HeroSection/>
         <AreasSection />
-        <AboutSection />
-        <ContactSection />
-      </main>
-
-      <Footer />
+        <SobreSection />
+        <ContatoSection />
+        <Footer />
+      </main>}
     </>
   );
 }
+
+// export default function Home() {
+//   return (
+//     <main>
+//       <HeroSection/>
+//       <AreasSection />
+//       <SobreSection />
+//       <ContatoSection />
+//       <Footer />
+//     </main>
+//   );
+// }
